@@ -77,5 +77,5 @@ Open any `index.html` in a browser. Each file is self-contained apart from the P
 - The state is in memory only. A refresh restarts the session, which is intended.
 - Nothing is connected to any real capability. The prototype says nothing about technical feasibility.
 - Still to confirm with OGTIC before any session: which of the four capabilities exist, at what maturity, for whom, on what terms and through which channel (gob.do, Plataforma de Interoperabilidad or other). Until then the descriptions stay hypothetical.
-- Participants and pending items from the context document (reclutamiento with Karla, OGTIC's current onboarding route, MAP's role in validations) are unconfirmed.
+- Participants and pending items from the context document (reclutamiento with the research lead, OGTIC's current onboarding route, MAP's role in validations) are unconfirmed.
 - The "contratar o comprar" column comes from the context document (reuse, buy or develop). The brief names only own versus reuse. Drop the column if you want the narrower comparison.

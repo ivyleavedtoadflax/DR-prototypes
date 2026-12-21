@@ -33,7 +33,7 @@ Information that is pending (empty fields, «No lo sé») comes from what the pa
 
 | ID | Assumption | Tag | Variants | How to check |
 |---|---|---|---|---|
-| U1 | A sandbox mostly attracts technical profiles (Karla's concern). Non-technical profiles are included on purpose. If only technical people can use it unaided, narrow the audience or redesign. | `[VERIFY WITH USERS]` | all | Role on the profile page, help asked and offered, tasks done alone, per profile |
+| U1 | A sandbox mostly attracts technical profiles (the research lead's concern). Non-technical profiles are included on purpose. If only technical people can use it unaided, narrow the audience or redesign. | `[VERIFY WITH USERS]` | all | Role on the profile page, help asked and offered, tasks done alone, per profile |
 | U2 | Staff can imagine one of their services and describe it unprepared, in a minute or two. | `[VERIFY WITH USERS]` | all | "Cómo imagina su servicio" page and what they say |
 | U3 | Self-rated clarity (1–5) before and after is weak, declared evidence. It must be read next to what the person did and said. | `[VERIFY WITH USERS]` | all | Compare with observed tasks, never alone |
 | U4 | Staff will say yes to a tool from gob.do (social desirability). | `[VERIFY WITH USERS]` | all | Ask what they would do next, who they would involve, when they would ask for help |
