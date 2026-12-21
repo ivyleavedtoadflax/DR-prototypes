@@ -43,6 +43,45 @@ service (renovación de licencia de conducir) with invented data.
 | [2 · Datos y recomendaciones](https://ivyleavedtoadflax.github.io/DR-prototypes/build-analitica-como-servicio/prototype-2-datos-y-recomendaciones/index.html) | Recommendation cards beside the data, plus a next-steps tab |
 | [3 · Datos, luego recomendaciones](https://ivyleavedtoadflax.github.io/DR-prototypes/build-analitica-como-servicio/prototype-3-datos-luego-recomendaciones/index.html) | **Primary test.** Decide from the data, then see recommendations and re-rank |
 
+### Ahorro como incentivo
+Experimento 2: will institutions reuse gob.do's shared capabilities (notificaciones, pagos, firma digital, identidad) when they can see the saving? Every figure is invented.
+[`README.md`](build-ahorro-como-incentivo/README.md) covers the brief; also [assumptions](build-ahorro-como-incentivo/assumptions.md) and the [test plan](build-ahorro-como-incentivo/test-plan.md).
+
+| Prototype | Idea |
+|-----------|------|
+| [1 · Elige primero, compara después](https://ivyleavedtoadflax.github.io/DR-prototypes/build-ahorro-como-incentivo/prototype-1-elige-primero-compara-despues/index.html) | **Primary test.** Choose without figures, see the saving, choose again |
+| [2 · Comparación desde el inicio](https://ivyleavedtoadflax.github.io/DR-prototypes/build-ahorro-como-incentivo/prototype-2-comparacion-desde-el-inicio/index.html) | Capability and figures side by side, one choice |
+| [3 · Supuestos visibles y editables](https://ivyleavedtoadflax.github.io/DR-prototypes/build-ahorro-como-incentivo/prototype-3-supuestos-visibles-y-editables/index.html) | As 2, plus editable calculation assumptions |
+
+### Integración por perfiles
+Experimento 3: two ways to put a service on gob.do, a visual configurator or an API and SDK, and how to steer each team to the right one. The API and SDK are invented.
+[`README.md`](build-integracion-por-perfiles/README.md) covers the brief; also [assumptions](build-integracion-por-perfiles/assumptions.md) and the [test plan](build-integracion-por-perfiles/test-plan.md).
+
+| Prototype | Idea |
+|-----------|------|
+| [1 · Selector neutral](https://ivyleavedtoadflax.github.io/DR-prototypes/build-integracion-por-perfiles/prototype-1-selector-neutral/index.html) | **Primary test.** Both paths side by side, no advice |
+| [2 · Vía recomendada](https://ivyleavedtoadflax.github.io/DR-prototypes/build-integracion-por-perfiles/prototype-2-via-recomendada/index.html) | Three profile questions, then a recommended path |
+| [3 · Portada por perfil](https://ivyleavedtoadflax.github.io/DR-prototypes/build-integracion-por-perfiles/prototype-3-portada-por-perfil/index.html) | One door per team profile, no comparison |
+
+### Sandbox de servicios
+Experimento 4: a test environment where staff configure an example service and see what citizens would see before publishing. Run both prototypes in every session, as a crossover.
+[`README.md`](build-sandbox-servicios/README.md) covers the brief; also [assumptions](build-sandbox-servicios/assumptions.md) and the [test plan](build-sandbox-servicios/test-plan.md).
+
+| Prototype | Idea |
+|-----------|------|
+| [1 · Sandbox interactivo](https://ivyleavedtoadflax.github.io/DR-prototypes/build-sandbox-servicios/prototype-1-sandbox-interactivo/index.html) | Configure, preview as a citizen, see what is pending |
+| [2 · Descripción y vista estática](https://ivyleavedtoadflax.github.io/DR-prototypes/build-sandbox-servicios/prototype-2-descripcion-y-vista-estatica/index.html) | Control: the same case, read-only |
+
+### Diagnóstico de incorporación
+Experimento 5: a short self-assessment that returns a personalised onboarding roadmap. Steps and support levels are illustrative, pending OGTIC confirmation.
+[`README.md`](build-diagnostico-incorporacion/README.md) covers the brief; also [assumptions](build-diagnostico-incorporacion/assumptions.md) and the [test plan](build-diagnostico-incorporacion/test-plan.md).
+
+| Prototype | Idea |
+|-----------|------|
+| [1 · Autodiagnóstico y hoja de ruta](https://ivyleavedtoadflax.github.io/DR-prototypes/build-diagnostico-incorporacion/prototype-1-autodiagnostico-hoja-de-ruta/index.html) | **Primary test.** Guide, self-assessment, roadmap, plan again |
+| [2 · Guía general](https://ivyleavedtoadflax.github.io/DR-prototypes/build-diagnostico-incorporacion/prototype-2-guia-general/index.html) | Control: one general guide, no diagnosis |
+| [3 · Diagnóstico asistido](https://ivyleavedtoadflax.github.io/DR-prototypes/build-diagnostico-incorporacion/prototype-3-diagnostico-asistido/index.html) | As 1, with inline help for teams that answer “no lo sé” |
+
 Every prototype carries an inline "alfa" banner and an assumptions panel — they
 are prototypes for testing, not real services.
 
