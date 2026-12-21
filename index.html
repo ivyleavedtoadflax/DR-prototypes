@@ -31,6 +31,12 @@
   .tag { display:inline-block; background:#E9F7EC; color:var(--navy); border:1px solid var(--green); font-size:.7rem; font-weight:700; padding:.1rem .5rem; border-radius:10px; text-transform:uppercase; letter-spacing:.5px; margin-left:.5rem; vertical-align:middle; }
   footer { background:var(--navy); color:#fff; padding:1.4rem 1.25rem; font-size:.85rem; }
   footer a { color:#fff; }
+  .tabs { display:flex; flex-wrap:wrap; gap:.25rem; margin-top:2rem; border-bottom:2px solid var(--grey); }
+  .tabs button { font:inherit; font-weight:600; color:var(--navy); background:none; border:0; border-bottom:4px solid transparent; margin-bottom:-2px; padding:.6rem 1rem; cursor:pointer; }
+  .tabs button[aria-selected="true"] { border-bottom-color:var(--navy); }
+  .tabs button:hover { border-bottom-color:var(--green); }
+  .tabs button:focus-visible { outline:3px solid #ffbf47; outline-offset:2px; }
+  .tabs + .project { margin-top:1.2rem; }
   .note { background:#fff; border:1px dashed #997404; color:#664d03; padding:.7rem 1rem; border-radius:6px; font-size:.9rem; margin-top:2rem; }
 </style>
 </head>
@@ -45,7 +51,13 @@
   <h1>Prototipos de servicios dominicanos</h1>
   <p class="lead">Versiones clicables de una mejor experiencia para trámites del Estado dominicano, en el estilo gob.do. Ábralas, haga clic y use el botón <em>“Ver supuestos”</em> para ver en qué se basa cada diseño.</p>
 
-  <section class="project">
+  <div class="tabs" role="tablist" aria-label="Proyectos" hidden>
+    <button type="button" role="tab" id="tab-negocio" aria-controls="p-negocio" aria-selected="false" tabindex="-1">Empezar un negocio</button>
+    <button type="button" role="tab" id="tab-uso-de-suelo" aria-controls="p-uso-de-suelo" aria-selected="false" tabindex="-1">Uso de Suelo (ADN)</button>
+    <button type="button" role="tab" id="tab-analitica" aria-controls="p-analitica" aria-selected="false" tabindex="-1">Analítica como servicio</button>
+  </div>
+
+  <section class="project" id="p-negocio" role="tabpanel" aria-labelledby="tab-negocio">
     <h2>Empezar un negocio</h2>
     <p class="sub">El recorrido para formar una empresa — un <em>momento de vida</em> del Portal Único gob.do.</p>
 
@@ -74,7 +86,7 @@
     </a>
   </section>
 
-  <section class="project">
+  <section class="project" id="p-uso-de-suelo" role="tabpanel" aria-labelledby="tab-uso-de-suelo">
     <h2>Certificación de Uso de Suelo <span class="tag">ADN</span></h2>
     <p class="sub">Permisos de construcción del Ayuntamiento del Distrito Nacional (Planeamiento Urbano).</p>
 
@@ -97,7 +109,7 @@
     </a>
   </section>
 
-  <section class="project">
+  <section class="project" id="p-analitica" role="tabpanel" aria-labelledby="tab-analitica">
     <h2>Analítica como servicio <span class="tag">Instituciones</span></h2>
     <p class="sub">Analítica de gob.do para el personal de las instituciones, con un servicio simulado del INTRANT: renovación de licencia de conducir. Los datos son ficticios.</p>
 
@@ -119,6 +131,29 @@
 
   <p class="note">Prototipos de un ejercicio de diseño. No están afiliados a ninguna institución del Estado dominicano. Los pagos, la identidad y los datos son simulados.</p>
 </main>
+<script>
+  // Tabs; without JS every project shows stacked. The URL hash (#analitica) picks the tab.
+  const list = document.querySelector('[role=tablist]');
+  const tabs = [...list.querySelectorAll('[role=tab]')];
+  function show(tab, focus) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) { tab.focus(); history.replaceState(null, '', '#' + tab.id.slice(4)); }
+  }
+  tabs.forEach((t, i) => {
+    t.onclick = () => show(t, true);
+    t.onkeydown = e => {
+      const n = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[e.key];
+      if (n !== undefined) { e.preventDefault(); show(tabs[(n + tabs.length) % tabs.length], true); }
+    };
+  });
+  list.hidden = false;
+  show(tabs.find(t => '#' + t.id.slice(4) === location.hash) || tabs[0]);
+</script>
 <footer>
   <p><a href="https://www.gob.do">Portal Único gob.do</a> · Prototipo drimstack · No es un servicio en vivo</p>
 </footer>
