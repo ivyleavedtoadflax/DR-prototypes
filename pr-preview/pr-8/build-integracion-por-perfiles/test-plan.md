@@ -42,7 +42,7 @@ We are **not** testing: citizens, the visual design of the chrome, whether the A
 
 ## Recruitment
 
-- **4–6 participants per round.** An estimate for qualitative planning, not a sample. Adjust to what recruitment delivers and record which profile each person stands for. Recruitment is pending with Karla.
+- **4–6 participants per round.** An estimate for qualitative planning, not a sample. Adjust to what recruitment delivers and record which profile each person stands for. Recruitment is pending with the research lead.
 - **Profiles, deliberately mixed:**
   - people who run a service with little or no development capacity (at least two if possible);
   - technical staff on a team with its own platform and API-ready or not API-ready systems (at least two);

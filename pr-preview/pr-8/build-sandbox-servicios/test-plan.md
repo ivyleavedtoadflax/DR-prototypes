@@ -50,9 +50,9 @@ Files: open the first with a plain URL (add `#caso-b` for case B). Open the seco
 
 - **4–6 participants.** An estimate for qualitative planning, not a sample. Adjust to what recruitment delivers and record which profiles each person stands for.
 - Roles: responsables de servicios, operaciones, innovación or transformación digital, contenido, and technical profiles.
-- **Deliberately include non-technical profiles** (service owners, operations, content). Karla's concern is that a sandbox attracts technical people. If we only recruit technical people we cannot answer it. At least two non-technical and two technical where possible.
+- **Deliberately include non-technical profiles** (service owners, operations, content). The research lead's concern is that a sandbox attracts technical people. If we only recruit technical people we cannot answer it. At least two non-technical and two technical where possible.
 - Mix: with and without a system of their own; experience of finishing an onboarding and of an interrupted attempt. Record each person's cell. If a cell is empty, say so.
-- Recruitment goes through Karla (evidence so far and reach) and the delivery manager. Confirm with OGTIC whether it can supply staff who have started onboarding. Offer a slot and no incentive.
+- Recruitment goes through the research lead (evidence so far and reach) and the delivery manager. Confirm with OGTIC whether it can supply staff who have started onboarding. Offer a slot and no incentive.
 
 ## Preparation (2 days)
 

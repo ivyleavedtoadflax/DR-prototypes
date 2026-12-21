@@ -42,7 +42,7 @@ We are **not** testing citizens, the chrome, whether the numbers are right (they
 - Include people who have decided, or taken part in deciding, an integration or contract recently.
 - Include both technical and management roles: responsables de tecnología, transformación digital, planificación, and at least one person who decides investment or contracting.
 - **Mix of institutions, deliberately:** with their own systems and with fewer resources; with their own portal and integrated in gob.do. Aim for at least two of each side where possible. If not, say which cell is empty in the findings.
-- Recruitment is through the delivery manager, OGTIC and Karla's research contacts. Nothing is confirmed. Offer a time slot and no incentive beyond the thank-you.
+- Recruitment is through the delivery manager, OGTIC and the research lead's contacts. Nothing is confirmed. Offer a time slot and no incentive beyond the thank-you.
 
 ## Preparation (1-2 days)
 
