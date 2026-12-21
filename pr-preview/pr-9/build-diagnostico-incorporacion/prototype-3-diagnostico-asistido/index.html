@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cómo empezar a incorporar un servicio – gob.do</title>
+<!--
+  drimstack prototype – Variant 3 of 3 – Diagnóstico asistido (explicaciones en línea y pregunta de ayuda)
+  Experimento 5: Diagnóstico de capacidades y recorrido personalizado de incorporación
+  Anchored to the drimstack service standards (references/dr-service-standards.md):
+    1 (meet user needs)
+    3 (everyone can use it)
+    4 (simple, relatable language)
+    5 (works first time)
+    7 (open, interoperable platforms)
+    11 (privacy and security – no real data, placeholders flagged unsourced)
+    13 (measurable)
+  Anchored to GOV.UK Design Principles 1, 4, 6, 7
+  Users are institutional staff, not citizens. Assumptions surfaced in the right-hand panel.
+  This is a prototype. ALL DATA AND CONTENT ARE ILLUSTRATIVE (DATOS FICTICIOS). Nothing is saved or sent anywhere.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gobdo-navy: #003876; --gobdo-navy-dark: #00274F; --gobdo-red: #D50910; --gobdo-red-dark: #A50710;
+  --gobdo-off-white: #F7F7F7; --gobdo-charcoal: #212529; --gobdo-white: #FFFFFF;
+  --gobdo-grey-light: #DDDDDD; --gobdo-grey-mid: #6B6B6B; --gobdo-green: #2CB34A;
+  --gobdo-success-bg: #E9F7EC; --gobdo-bluegrey: #194A84;
+}
+[hidden] { display: none !important; }
+html { font-size: 16px; }
+body { font-family: 'Poppins', system-ui, sans-serif; background: var(--gobdo-off-white); color: var(--gobdo-charcoal); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+:focus-visible { outline: 3px solid var(--gobdo-bluegrey); outline-offset: 2px; }
+.drimstack-banner :focus-visible, .gobdo-footer :focus-visible, .drimstack-assumptions__close:focus-visible { outline-color: var(--gobdo-white); }
+.gobdo-official-banner { background: var(--gobdo-navy); color: var(--gobdo-white); font-size: 13px; padding: 8px 24px; text-align: center; letter-spacing: 0.5px; }
+.gobdo-header { background: var(--gobdo-navy); padding: 18px 24px; display: flex; align-items: center; gap: 24px; border-bottom: 3px solid var(--gobdo-red); }
+.gobdo-header__escudo { width: 36px; height: 36px; background: var(--gobdo-white); color: var(--gobdo-navy); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; letter-spacing: 1px; }
+.gobdo-header__title { font-size: 22px; font-weight: 700; color: var(--gobdo-white); text-decoration: none; }
+.gobdo-header__service { font-size: 14px; color: var(--gobdo-white); margin-left: auto; }
+.gobdo-status-banner--alfa { background: var(--gobdo-white); padding: 12px 24px; font-size: 15px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--gobdo-grey-light); }
+.gobdo-status-banner--alfa strong { background: var(--gobdo-charcoal); color: var(--gobdo-white); padding: 3px 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+.drimstack-banner { background: var(--gobdo-charcoal); color: var(--gobdo-white); padding: 10px 24px; font-size: 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.drimstack-banner__variant { font-weight: 600; }
+.drimstack-banner button { background: var(--gobdo-red); color: var(--gobdo-white); border: 0; padding: 6px 14px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
+main.gobdo-container { max-width: 720px; width: 100%; margin: 32px auto; padding: 0 24px; flex: 1; }
+.gobdo-back-link { display: inline-block; color: var(--gobdo-navy); margin-bottom: 24px; font-size: 16px; text-decoration: underline; cursor: pointer; background: none; border: 0; padding: 0; font-family: inherit; }
+.gobdo-back-link::before { content: "← "; }
+h1, legend.gobdo-legend-h1 { font-size: 34px; font-weight: 700; line-height: 1.2; margin-bottom: 20px; color: var(--gobdo-navy); display: block; }
+legend.gobdo-legend-h1 h1 { font-size: inherit; margin: 0; }
+h1:focus { outline: none; }
+h2 { font-size: 22px; font-weight: 600; margin-bottom: 12px; margin-top: 24px; }
+p { margin-bottom: 16px; font-size: 18px; }
+.gobdo-list { padding-left: 24px; margin-bottom: 16px; }
+.gobdo-list li { font-size: 18px; margin-bottom: 6px; }
+fieldset { border: 0; min-width: 0; }
+.gobdo-form-group { margin-bottom: 28px; }
+.gobdo-label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 20px; }
+legend.gobdo-label { padding: 0; }
+.gobdo-hint { display: block; color: var(--gobdo-grey-mid); margin-bottom: 12px; font-size: 16px; }
+.gobdo-input, .gobdo-select, .gobdo-textarea { width: 100%; max-width: 560px; padding: 10px 12px; font-size: 18px; border: 2px solid var(--gobdo-charcoal); font-family: inherit; background: var(--gobdo-white); }
+.gobdo-textarea { min-height: 110px; display: block; }
+.gobdo-input--error { border-color: var(--gobdo-red); border-width: 4px; }
+.gobdo-options { margin-bottom: 16px; }
+.gobdo-choice { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 8px; background: var(--gobdo-white); border: 2px solid var(--gobdo-grey-light); padding: 10px 12px; }
+.gobdo-choice input { width: 24px; height: 24px; flex: none; margin-top: 2px; accent-color: var(--gobdo-navy); }
+.gobdo-choice label { font-size: 18px; cursor: pointer; flex: 1; }
+.gobdo-error-summary { background: var(--gobdo-white); border: 4px solid var(--gobdo-red); padding: 16px 20px; margin-bottom: 24px; }
+.gobdo-error-summary h2 { margin-top: 0; font-size: 20px; }
+.gobdo-error-summary ul { padding-left: 20px; }
+.gobdo-error-summary a { color: var(--gobdo-red); font-weight: 600; }
+.gobdo-error-message { display: block; color: var(--gobdo-red); font-weight: 600; font-size: 16px; margin-bottom: 8px; }
+.gobdo-visually-hidden { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.gobdo-btn { background: var(--gobdo-red); color: var(--gobdo-white); border: 0; padding: 12px 24px; font-size: 18px; font-weight: 600; cursor: pointer; font-family: inherit; box-shadow: 0 2px 0 var(--gobdo-red-dark); }
+.gobdo-btn:hover { background: var(--gobdo-red-dark); }
+.gobdo-btn:active { transform: translateY(2px); box-shadow: none; }
+.gobdo-btn--start { padding: 16px 32px; font-size: 20px; }
+.gobdo-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
+.gobdo-summary-list { border: 1px solid var(--gobdo-grey-light); margin-bottom: 24px; background: var(--gobdo-white); }
+.gobdo-summary-list__row { display: flex; border-bottom: 1px solid var(--gobdo-grey-light); padding: 16px; font-size: 16px; }
+.gobdo-summary-list__row:last-child { border-bottom: 0; }
+.gobdo-summary-list__key { width: 35%; font-weight: 700; padding-right: 12px; }
+.gobdo-summary-list__value { width: 45%; padding-right: 12px; overflow-wrap: anywhere; }
+.gobdo-summary-list__actions { width: 20%; text-align: right; }
+.gobdo-summary-list__actions a { color: var(--gobdo-navy); text-decoration: underline; }
+.gobdo-callout { background: var(--gobdo-white); border-left: 6px solid var(--gobdo-navy); padding: 16px 20px; margin-bottom: 24px; }
+.gobdo-callout p:last-child { margin-bottom: 0; }
+.gobdo-callout--success { background: var(--gobdo-success-bg); border-color: var(--gobdo-green); }
+.gobdo-callout--help { background: var(--gobdo-off-white); border-color: var(--gobdo-charcoal); }
+.gobdo-footer { background: var(--gobdo-navy); color: var(--gobdo-white); padding: 32px 24px; margin-top: 48px; font-size: 14px; }
+.gobdo-footer__inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; }
+.gobdo-footer a { color: var(--gobdo-white); }
+.gobdo-footer__escudo { width: 40px; height: 40px; background: var(--gobdo-white); color: var(--gobdo-navy); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
+.fake-data { display: inline-block; background: var(--gobdo-off-white); border: 1px dashed var(--gobdo-grey-mid); padding: 1px 6px; font-size: 0.8em; font-weight: 700; letter-spacing: 0.5px; }
+.page { display: none; }
+.page--active { display: block; }
+details { margin: 4px 0 16px; }
+summary { cursor: pointer; color: var(--gobdo-navy); font-weight: 600; font-size: 16px; }
+details p { font-size: 16px; margin: 8px 0 0; padding-left: 12px; border-left: 4px solid var(--gobdo-grey-light); }
+/* roadmap card list (candidate pattern, built from tokens) */
+.rm-steps { list-style: none; padding: 0; counter-reset: rm; margin-bottom: 16px; }
+.rm-steps > li { counter-increment: rm; background: var(--gobdo-white); border: 1px solid var(--gobdo-grey-light); border-left: 6px solid var(--gobdo-navy); padding: 12px 16px; margin-bottom: 12px; font-size: 16px; }
+.rm-steps > li::before { content: counter(rm) "."; font-weight: 700; color: var(--gobdo-navy); margin-right: 6px; }
+.rm-steps strong { font-size: 17px; }
+.rm-steps dl { margin: 8px 0 0; font-size: 15px; }
+.rm-steps dt { font-weight: 700; display: inline; }
+.rm-steps dt::after { content: ": "; }
+.rm-steps dd { display: inline; margin: 0; }
+.rm-steps dd::after { content: ""; display: block; }
+.rm-first { display: inline-block; background: var(--gobdo-navy); color: var(--gobdo-white); font-size: 12px; font-weight: 700; padding: 1px 8px; margin-left: 8px; letter-spacing: 0.5px; }
+.rm-support { background: var(--gobdo-white); border: 2px solid var(--gobdo-grey-light); padding: 12px 16px; margin-bottom: 8px; font-size: 16px; }
+.rm-support--on { border-color: var(--gobdo-navy); border-width: 4px; }
+.rm-support p { font-size: 16px; margin: 4px 0 0; }
+.rm-note { font-size: 14px !important; color: var(--gobdo-grey-mid); }
+/* assumptions panel (team-facing) */
+.drimstack-assumptions { position: fixed; right: -440px; top: 0; width: 420px; height: 100vh; background: var(--gobdo-white); border-left: 3px solid var(--gobdo-charcoal); padding: 24px; overflow-y: auto; transition: right 0.25s ease-out; z-index: 100; box-shadow: -2px 0 8px rgba(0,0,0,0.1); visibility: hidden; }
+.drimstack-assumptions--open { right: 0; visibility: visible; }
+.drimstack-assumptions__close { position: absolute; top: 16px; right: 16px; background: var(--gobdo-charcoal); color: var(--gobdo-white); border: 0; width: 32px; height: 32px; font-size: 18px; cursor: pointer; font-family: inherit; }
+.drimstack-assumptions h2 { font-size: 20px; margin-bottom: 12px; margin-top: 0; }
+.drimstack-assumptions p { font-size: 13px; margin-bottom: 12px; }
+.drimstack-assumptions ul { padding-left: 0; list-style: none; }
+.drimstack-assumptions li { margin-bottom: 14px; font-size: 13px; line-height: 1.5; }
+.drimstack-assumptions h3 { font-size: 13px; margin: 18px 0 8px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gobdo-grey-mid); }
+.as-log { background: var(--gobdo-off-white); border: 1px solid var(--gobdo-grey-light); padding: 8px 12px; font-size: 13px; margin-bottom: 12px; }
+.verify-tag { display: inline-block; background: var(--gobdo-charcoal); color: var(--gobdo-white); font-size: 10px; padding: 2px 6px; font-weight: 700; margin-right: 6px; letter-spacing: 0.5px; }
+.verify-tag--users { background: var(--gobdo-navy); }
+.verify-tag--inst { background: var(--gobdo-bluegrey); }
+.verify-tag--ogtic { background: var(--gobdo-charcoal); }
+.verify-tag--policy { background: var(--gobdo-red); }
+.verify-tag--data { background: #1E7A35; }
+.verify-tag--gap { background: var(--gobdo-grey-mid); }
+@media (max-width: 720px) {
+  main.gobdo-container { padding: 0 16px; margin: 16px auto; }
+  h1, legend.gobdo-legend-h1 { font-size: 26px; }
+  h2 { font-size: 20px; }
+  p, .gobdo-list li, .gobdo-choice label { font-size: 17px; }
+  .drimstack-assumptions { width: 100vw; right: -100vw; }
+  .gobdo-summary-list__row { flex-direction: column; }
+  .gobdo-summary-list__key, .gobdo-summary-list__value, .gobdo-summary-list__actions { width: 100%; padding: 4px 0; text-align: left; }
+  .gobdo-header, .drimstack-banner { flex-wrap: wrap; }
+  .gobdo-header__service { margin-left: 0; flex-basis: 100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="gobdo-official-banner">Este es un servicio oficial del Gobierno de la República Dominicana</div>
+
+<header class="gobdo-header">
+  <div class="gobdo-header__escudo" aria-hidden="true">RD</div>
+  <a href="#" class="gobdo-header__title">gob.do</a>
+  <span class="gobdo-header__service">Incorporar un servicio a gob.do</span>
+</header>
+
+<div class="gobdo-status-banner gobdo-status-banner--alfa">
+  <strong>alfa</strong>
+  <span>Versión alfa – esto es un prototipo. Los datos y contenidos son ficticios. No lo use para trámites reales.</span>
+</div>
+
+<div class="drimstack-banner" lang="en">
+  <span><span class="drimstack-banner__variant" id="variant-name"></span></span>
+  <button type="button" id="as-btn" aria-controls="assumptions" aria-expanded="false" onclick="toggleAssumptions()">Show assumptions</button>
+</div>
+
+<main class="gobdo-container" id="main"></main>
+
+<footer class="gobdo-footer">
+  <div class="gobdo-footer__inner">
+    <div>
+      <p style="margin-bottom:8px"><strong>gob.do</strong> · Portal Único de Servicios</p>
+      <p style="margin-bottom:0;font-size:13px">Prototipo drimstack en el estilo del Portal Único. No es un servicio oficial.</p>
+    </div>
+    <div>
+      <p style="margin-bottom:8px;font-size:14px"><a href="#">Portal Único (gob.do)</a> · <a href="#">Punto GOB</a> · <a href="#">Centro de Contacto *462</a> · <a href="#">Política de privacidad</a></p>
+      <p style="margin-bottom:0;font-size:13px">© 2026 Gobierno de la República Dominicana</p>
+    </div>
+    <div class="gobdo-footer__escudo" aria-hidden="true">RD</div>
+  </div>
+</footer>
+
+<aside id="assumptions" class="drimstack-assumptions" aria-hidden="true" aria-label="Assumptions panel" lang="en">
+  <button type="button" class="drimstack-assumptions__close" id="as-close" onclick="toggleAssumptions()" aria-label="Close assumptions panel">×</button>
+  <h2>Assumptions to verify</h2>
+  <p id="as-hyp"></p>
+  <p>Team-facing: keep it closed during sessions.</p>
+  <div class="as-log" id="as-log"></div>
+  <div id="as-body"></div>
+</aside>
+
+<script>
+/* ===== variant config (the only part that differs between the three files) ===== */
+var CFG = {
+  v: 3, name: 'Diagnóstico asistido (explicaciones en línea)', diag: true, help: true,
+  hyp: 'Inline explanations, and a simpler help question after "No lo sé", let teams that lack the knowledge complete the diagnosis and still get a useful roadmap.',
+  extra: [
+    ['users', 'V3: explanations may be read as "the right answer" and push people to claim things they do not know. Compare "No lo sé" counts with V1.'],
+    ['users', 'V3: the help question may lead the answer. Its answer is shown as context in the roadmap and never overwrites "No lo sé".'],
+    ['ogtic', 'V3: assistance may hide the knowledge gap OGTIC needs to see. The explanation and help texts are invented and need OGTIC review.']
+  ]
+};
+/* ===== common engine ===== */
+var DIAG = CFG.diag, HELPON = CFG.help;
+var A = {}, hist = [], ret = null, EXPL = 0, BASE = document.title;
+var DK = ['tipo', 'dig', 'sist', 'gente', 'dep', 'base', 'cap'];
+var EX = ['nose', 'nadie', 'ninguno', 'ninguna'];
+var NS = ['nose', 'No lo sé'];
+var LISTS = {
+  EXP: [['nunca', 'Nunca hemos incorporado un servicio a gob.do'], ['conoce', 'Conocemos gob.do, pero todavía no hemos empezado'], ['interrumpido', 'Empezamos una vez y se interrumpió'], ['completo', 'Ya incorporamos al menos un servicio']],
+  TIPO: [['nuevo', 'Crear un servicio nuevo'], ['digit', 'Pasar a línea un servicio que hoy se hace en papel o en ventanilla'], ['mover', 'Pasar a gob.do un servicio que ya está en línea en nuestra plataforma'], ['mejorar', 'Mejorar un servicio que ya está en gob.do'], NS],
+  DIG: [['papel', 'En papel o en ventanilla'], ['form', 'Con un formulario digital, pero lo procesamos a mano'], ['sistema', 'Con un sistema que sigue la solicitud de principio a fin'], ['linea', 'La persona lo hace completo en línea'], NS],
+  SIST: [['propio', 'Un sistema hecho por nuestra institución'], ['proveedor', 'Un sistema de un proveedor externo'], ['hojas', 'Hojas de cálculo o correo'], ['ninguno', 'Ninguno, todo en papel'], NS],
+  GENTE: [['tecprop', 'Personal técnico de nuestra institución'], ['prov', 'Un proveedor externo'], ['ventanilla', 'Personal que atiende el trámite hoy'], ['tiempo', 'Alguien con tiempo asignado para esto'], ['nadie', 'Nadie por ahora'], NS],
+  DEP: [['cedula', 'Comprobar una cédula (JCE)'], ['rnc', 'Comprobar un RNC (DGII)'], ['vehiculo', 'Datos de vehículos o licencias (INTRANT)'], ['pago', 'Cobrar un pago'], ['otra', 'Datos de otra institución'], ['ninguna', 'Ninguno'], NS],
+  BASE: [['si', 'Sí, una norma, resolución o reglamento'], ['no', 'No, funciona por costumbre o por instrucción interna'], NS],
+  CAP: [['contenido', 'Escribir y mantener el contenido del servicio'], ['formulario', 'Preparar el formulario o los pasos del trámite'], ['api', 'Conectar un sistema con otro'], ['pruebas', 'Probar el servicio antes de publicarlo'], ['atencion', 'Atender las dudas de las personas después de publicar'], NS],
+  CUANDO: [['antes', 'Antes de empezar'], ['bloqueo', 'Cuando me encuentre un bloqueo'], ['final', 'Al terminar, para que lo revisen'], ['nunca', 'No pediría ayuda'], NS],
+  CLAR: [['1', '1 – Nada claro'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5 – Muy claro']],
+  H1: [['si', 'Sí, todo'], ['parte', 'Solo una parte'], ['no', 'No, tiene que ir a una oficina'], ['nose', 'Sigo sin saberlo']],
+  H2: [['papel', 'Una persona la trae en papel'], ['correo', 'Por correo o por un formulario'], ['sistema', 'Se registra en un sistema'], ['nose', 'Sigo sin saberlo']],
+  H3: [['archivo', 'En carpetas o archivos de papel'], ['hojas', 'En hojas de cálculo o en el correo'], ['sistema', 'En un programa o sistema'], ['nose', 'Sigo sin saberlo']],
+  H4: [['interno', 'A una persona de tecnología de aquí'], ['externo', 'A una empresa externa'], ['nose', 'Sigo sin saberlo']],
+  H5: [['si', 'Sí, pedimos algún dato que otra institución ya tiene'], ['no', 'No, solo datos que la persona trae'], ['nose', 'Sigo sin saberlo']],
+  H6: [['si', 'Sí, lo he visto'], ['no', 'No, nunca he visto uno'], ['nose', 'Sigo sin saberlo']],
+  H7: [['yo', 'Yo o alguien de mi equipo'], ['fuera', 'Solo alguien de fuera del equipo'], ['nadie', 'Nadie'], ['nose', 'Sigo sin saberlo']]
+};
+/* key, list, title, hint, type, required message, explanation (V3 only), help question (V3 only) */
+var DQ = [
+  ['tipo', 'TIPO', '¿Qué quiere hacer con este servicio?', 'Elija la opción que más se parezca.', 'radio', 'Elija una opción', 'Un servicio nuevo es uno que hoy no existe. Pasar a línea es llevar a internet uno que hoy se hace en papel o en ventanilla.', '¿Una persona puede hoy hacer todo este trámite sin ir a una oficina?'],
+  ['dig', 'DIG', '¿Cómo se hace hoy este servicio?', 'Piense en lo que pasa desde que la persona pide el trámite hasta que recibe el resultado.', 'radio', 'Elija una opción', 'Si su equipo tiene que escribir a mano los datos de cada solicitud, elija el formulario digital procesado a mano.', '¿Cómo le llega hoy una solicitud al equipo?'],
+  ['sist', 'SIST', '¿Qué sistemas usa hoy su equipo para este servicio?', 'Marque todos los que use.', 'checkbox', 'Marque al menos una opción', 'Un sistema es un programa donde su equipo registra y sigue las solicitudes. Una hoja de cálculo no es un sistema, pero cuenta como herramienta.', '¿Dónde guarda hoy el equipo los expedientes de este servicio?'],
+  ['gente', 'GENTE', '¿Quién de su equipo podría trabajar en esto?', 'Marque todas las que apliquen.', 'checkbox', 'Marque al menos una opción', 'Personal técnico es quien puede cambiar o conectar sistemas. Tiempo asignado quiere decir que alguien puede dedicar horas de su semana a esto.', '¿A quién llamaría si el sistema o el correo de este servicio se daña?'],
+  ['dep', 'DEP', '¿Qué datos de otras instituciones necesita este servicio?', 'Marque todos los que necesite.', 'checkbox', 'Marque al menos una opción', 'Hay trámites que necesitan un dato que tiene otra institución. Por ejemplo, comprobar una cédula o cobrar un pago.', '¿Le pide hoy a la persona algún dato que otra institución ya tiene, como la cédula, el RNC o la matrícula?'],
+  ['base', 'BASE', '¿Tiene este servicio hoy un documento que lo respalde?', 'Todavía no sabemos si hace falta uno. Lo vamos a confirmar con el Ministerio de Administración Pública (MAP).', 'radio', 'Elija una opción', 'Es el documento que dice que el servicio existe y cómo funciona. Por ejemplo, una norma, una resolución o un reglamento.', '¿Ha visto alguna vez un documento oficial que describa este servicio?'],
+  ['cap', 'CAP', '¿Qué podría hacer su equipo hoy, sin contratar a nadie?', 'Marque todo lo que su equipo podría hacer.', 'checkbox', 'Marque al menos una opción', 'Piense en las personas que tiene ahora. Si no está seguro de que puedan hacerlo, no lo marque.', '¿Quién en su equipo ha publicado contenido o ha preparado un formulario alguna vez?']
+];
+function $(i) { return document.getElementById(i); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+/* ---------- page builders ---------- */
+function bk() { return '<button type="button" class="gobdo-back-link" onclick="back()">Volver</button>'; }
+function ct(l) { return '<div class="gobdo-actions"><button type="submit" class="gobdo-btn">' + (l || 'Continuar') + '</button></div>'; }
+function pg(id, body, cls) { return '<section id="' + id + '" class="page' + (cls || '') + '">' + bk() + body + '</section>'; }
+function optsPage(id, key, lst, title, hint, typ, req, ex, cls) {
+  var e = ex ? '<details ontoggle="expl(this)"><summary>¿Qué significa esto?</summary><p>' + esc(ex) + '</p></details>' : '';
+  return pg(id, '<form novalidate onsubmit="return sub(this)"><fieldset id="g-' + key + '" data-req="' + esc(req) + '"><legend class="gobdo-legend-h1"><h1>' + esc(title) + '</h1></legend><span class="gobdo-hint" id="h-' + key + '">' + esc(hint) + '</span>' + e + '<div class="gobdo-options" data-opts="' + lst + '" data-type="' + typ + '" data-name="' + key + '"></div></fieldset>' + ct() + '</form>', cls);
+}
+function textPage(id, key, title, hint, req) {
+  return pg(id, '<form novalidate onsubmit="return sub(this)"><div class="gobdo-form-group" id="g-' + key + '" data-req="' + esc(req) + '"><h1><label for="' + key + '">' + esc(title) + '</label></h1><span class="gobdo-hint" id="h-' + key + '">' + esc(hint) + '</span><textarea class="gobdo-textarea" id="' + key + '" name="' + key + '"></textarea></div>' + ct() + '</form>');
+}
+function multiPage(id, title, intro, fields) {
+  var g = fields.map(function (f) {
+    return '<div class="gobdo-form-group" id="g-' + f[0] + '" data-req="' + esc(f[3]) + '"><label class="gobdo-label" for="' + f[0] + '">' + esc(f[1]) + '</label><span class="gobdo-hint" id="h-' + f[0] + '">' + esc(f[2]) + '</span><textarea class="gobdo-textarea" id="' + f[0] + '" name="' + f[0] + '"></textarea></div>';
+  }).join('');
+  return pg(id, '<form novalidate onsubmit="return sub(this)"><h1>' + esc(title) + '</h1><p>' + esc(intro) + '</p>' + g + ct() + '</form>');
+}
+var GUIDE = '<h1>Guía general para incorporar un servicio a gob.do</h1>' +
+  '<p><span class="fake-data">CONTENIDO ILUSTRATIVO</span> Escrita para esta prueba. OGTIC todavía no la ha confirmado.</p>' +
+  '<p>Esta guía sirve para cualquier institución. Léala con calma. Después le preguntaremos cómo empezaría usted.</p>' +
+  '<h2>Pasos generales</h2><ol class="gobdo-list"><li>Decida quién responde por el servicio y reúna a su equipo.</li><li>Describa el servicio: qué pide, qué cuesta, cuánto tarda y quién lo resuelve.</li><li>Revise cómo se hace hoy y con qué sistemas.</li><li>Averigüe qué datos necesita de otras instituciones.</li><li>Decida cómo se conectará su servicio con gob.do.</li><li>Prepare el contenido, pruébelo y pida una revisión a OGTIC.</li></ol>' +
+  '<h2>Antes de empezar, tenga claro</h2><ul class="gobdo-list"><li>Qué tipo de servicio quiere incorporar: nuevo, en papel, o ya en línea.</li><li>Qué nivel de digitalización tiene hoy.</li><li>Qué sistemas usa su equipo.</li><li>Qué personas técnicas y de ventanilla pueden participar, y cuánto tiempo tienen.</li><li>Qué datos de otras instituciones necesita.</li><li>Si el servicio tiene un documento que lo respalde. Este punto está por confirmar con el MAP. No lo tome todavía como requisito.</li><li>Qué tareas puede hacer su equipo y cuáles necesitan apoyo.</li></ul>' +
+  '<h2>Si necesita ayuda</h2><p>Puede pedir ayuda a OGTIC. Contacto: <span class="fake-data">POR DEFINIR</span></p>' +
+  '<div class="gobdo-actions"><button type="button" class="gobdo-btn" onclick="next()">Continuar</button></div>';
+
+function buildPages() {
+  var P = '', ref = DIAG ? 'este recorrido' : 'esta guía';
+  P += '<section id="page-inicio" class="page page--active"><h1>Cómo empezar a incorporar un servicio a gob.do</h1>' +
+    '<p>Esta herramienta le ayuda a ver qué necesita su institución para incorporar un servicio a gob.do y por dónde empezar.</p><h2>Para esta prueba</h2>' +
+    '<p>Usted va a trabajar con un servicio real de su institución. No escriba datos de personas, contraseñas ni documentos internos. Con el nombre del trámite basta.</p>' +
+    '<p>Las cifras y los contenidos que verá son ejemplos escritos para la prueba. <span class="fake-data">DATOS FICTICIOS</span> Dura entre 30 y 45 minutos. No hay respuestas correctas: probamos la herramienta, no a usted.</p>' +
+    '<div class="gobdo-callout gobdo-callout--help"><p><strong>Si algo no se entiende, díganoslo.</strong> Es un fallo nuestro, no suyo.</p></div>' +
+    '<div class="gobdo-actions"><button type="button" class="gobdo-btn gobdo-btn--start" onclick="go(\'page-acceso\')">Comenzar</button></div></section>';
+  P += pg('page-acceso', '<form novalidate onsubmit="return sub(this)"><h1>Acceso para instituciones</h1>' +
+    '<div class="gobdo-callout"><p><strong>Acceso simulado.</strong> <span class="fake-data">DATOS FICTICIOS</span> En un servicio real usted entraría con GobID o con el acceso de su institución. Aquí no se comprueba nada.</p></div>' +
+    '<div class="gobdo-form-group" id="g-correo" data-req="Escriba un correo (puede ser el inventado)"><label class="gobdo-label" for="correo">Correo institucional</label><span class="gobdo-hint" id="h-correo">Ya escribimos uno inventado. Déjelo así. No escriba su correo real.</span><input class="gobdo-input" id="correo" name="correo" type="text" value="participante@institucion.example" autocomplete="off"></div>' +
+    '<div class="gobdo-form-group" id="g-cargo" data-req="Elija su cargo"><label class="gobdo-label" for="cargo">¿Cuál es su cargo?</label><select class="gobdo-select" id="cargo" name="cargo"><option value="">Elija una opción</option><option>Responsable de servicios</option><option>Transformación digital</option><option>Tecnología</option><option>Planificación o calidad</option><option>Otro</option></select></div>' +
+    '<p class="rm-note">Institución: <span class="fake-data">FICTICIA</span></p>' + ct('Entrar (simulado)') + '</form>');
+  P += textPage('page-servicio', 'servicio', '¿Qué servicio de su institución quiere incorporar?', 'Escriba solo el nombre del trámite. Elija uno real que usted conozca bien.', 'Escriba el nombre del servicio');
+  P += optsPage('page-exp', 'exp', 'EXP', '¿Qué experiencia tiene su institución con gob.do?', 'Elija la que más se parezca.', 'radio', 'Elija una opción');
+  P += textPage('page-hoy', 'hoy', 'Si mañana le piden incorporar este servicio, ¿cómo empezaría?', 'Cuéntenos con sus palabras. Diga con quién hablaría primero y qué miraría. Responda sin leer nada más: queremos saber cómo lo haría hoy.', 'Escriba cómo empezaría');
+  P += pg('page-guia', GUIDE);
+  if (DIAG) {
+    P += multiPage('page-plan', 'Con esta guía, ¿cómo empezaría?', 'Responda con lo que sabe ahora. Después le haremos unas preguntas más.', [
+      ['g_paso', '¿Qué haría primero?', 'Una acción concreta.', 'Escriba qué haría primero'],
+      ['g_quien', '¿Quién participaría?', 'Personas o áreas de su institución, y de otras si hace falta.', 'Escriba quién participaría'],
+      ['g_ayuda', '¿Cuándo y a quién pediría ayuda?', 'Si no pediría ayuda, escríbalo.', 'Escriba cuándo y a quién pediría ayuda']]);
+    P += pg('page-diag', '<h1>Autodiagnóstico</h1><p>Le haremos siete preguntas sobre su servicio. Con sus respuestas armamos un recorrido para su institución.</p><p>En cada pregunta puede elegir «No lo sé». Es una respuesta válida y nos ayuda.</p><div class="gobdo-actions"><button type="button" class="gobdo-btn" onclick="next()">Empezar el autodiagnóstico</button></div>');
+    DQ.forEach(function (d, i) {
+      var n = i + 1;
+      P += optsPage('page-d' + n, d[0], d[1], d[2], d[3], d[4], d[5], HELPON ? d[6] : null);
+      if (HELPON) P += optsPage('page-h' + n, 'h' + n, 'H' + n, d[7], 'Usted eligió «No lo sé». Esta pregunta es más sencilla. Puede volver a elegir «Sigo sin saberlo».', 'radio', 'Elija una opción', null, ' page--help');
+    });
+    P += pg('page-hoja', '<div id="road"></div><div class="gobdo-actions"><button type="button" class="gobdo-btn" onclick="next()">Continuar</button></div>');
+  }
+  P += multiPage('page-primer', 'Con ' + ref + ', ¿cómo empezaría?', 'Responda ahora, con ' + ref + ' a la vista.', [
+    ['paso', '¿Cuál sería su primer paso?', 'Una acción concreta.', 'Escriba su primer paso'],
+    ['quien', '¿Quién participaría?', 'Personas o áreas de su institución, y de otras si hace falta.', 'Escriba quién participaría']]);
+  P += textPage('page-puede', 'puede', '¿Qué puede hacer ya su equipo?', 'Según ' + ref + ', ¿qué podría hacer su equipo mañana sin ayuda de nadie?', 'Escriba qué puede hacer su equipo');
+  P += textPage('page-falta', 'falta', '¿Qué le falta a su equipo para avanzar?', 'Piense en personas, información, permisos o sistemas. Si no le falta nada, escriba «Nada».', 'Escriba qué le falta (o «Nada»)');
+  P += pg('page-ayuda', '<form novalidate onsubmit="return sub(this)"><h1>¿Dónde pediría ayuda?</h1><fieldset id="g-cuando" data-req="Elija una opción"><legend class="gobdo-label">¿Cuándo pediría ayuda?</legend><div class="gobdo-options" data-opts="CUANDO" data-type="radio" data-name="cuando"></div></fieldset>' +
+    '<div class="gobdo-form-group" id="g-donde" data-req="Escriba a quién o a dónde acudiría"><label class="gobdo-label" for="donde">¿A quién o a dónde acudiría?</label><span class="gobdo-hint" id="h-donde">Una persona, un área o un canal. Si no lo sabe, escriba «No lo sé».</span><textarea class="gobdo-textarea" id="donde" name="donde"></textarea></div>' + ct() + '</form>');
+  if (DIAG) P += textPage('page-cambio', 'cambio', '¿Qué haría distinto ahora que antes de ver el recorrido?', 'Compare con lo que escribió antes. Si no cambiaría nada, escriba «Nada» y diga por qué.', 'Escriba qué cambiaría (o «Nada»)');
+  P += pg('page-clar', '<form novalidate onsubmit="return sub(this)"><fieldset id="g-clar" data-req="Elija un número del 1 al 5"><legend class="gobdo-legend-h1"><h1>¿Qué tan claro le quedó cómo empezar?</h1></legend><span class="gobdo-hint" id="h-clar">1 es nada claro. 5 es muy claro.</span><div class="gobdo-options" data-opts="CLAR" data-type="radio" data-name="clar"></div></fieldset>' +
+    '<div class="gobdo-form-group" id="g-clarwhy" data-req="Cuéntenos por qué eligió ese número"><label class="gobdo-label" for="clarwhy">¿Por qué ese número?</label><textarea class="gobdo-textarea" id="clarwhy" name="clarwhy"></textarea></div>' + ct() + '</form>');
+  P += pg('page-comprobar', '<h1>Compruebe sus respuestas</h1><p>Revise que todo esté bien antes de enviar. <span class="fake-data">PROTOTIPO</span> Sus respuestas no se envían a ningún lugar.</p><div class="gobdo-summary-list" id="check-list"></div><div class="gobdo-actions"><button type="button" class="gobdo-btn" onclick="next()">Enviar mis respuestas (simulado)</button></div>');
+  P += pg('page-confirmacion', '<div class="gobdo-callout gobdo-callout--success"><h1 style="margin-bottom:8px;color:var(--gobdo-charcoal)">Gracias, terminamos</h1><p>Su número de referencia es <strong class="fake-data">DI-2026-00231 · FICTICIO</strong>. Anótelo si quiere comentar la sesión después.</p></div>' +
+    '<h2>Qué pasa ahora</h2><ul class="gobdo-list"><li>Esto fue un prototipo. Sus respuestas no se guardaron en ningún sistema.</li><li>El equipo anotó lo que usted dijo en voz alta. Con eso mejoramos la herramienta.</li><li>Nadie de su institución recibirá este resultado. No es una evaluación.</li></ul><p>Gracias por su tiempo.</p>');
+  $('main').innerHTML = P;
+}
+
+/* ---------- option lists ---------- */
+function lab(L, v) {
+  if (Array.isArray(v)) return v.map(function (x) { return lab(L, x); }).join('; ');
+  var r = (LISTS[L] || []).filter(function (o) { return o[0] === v; })[0];
+  return r ? r[1] : '';
+}
+function opts() {
+  document.querySelectorAll('[data-opts]').forEach(function (el) {
+    var t = el.dataset.type, n = el.dataset.name, h = '';
+    LISTS[el.dataset.opts].forEach(function (o, i) {
+      var id = n + '-' + i;
+      h += '<div class="gobdo-choice"><input type="' + t + '" id="' + id + '" name="' + n + '" value="' + o[0] + '"><label for="' + id + '">' + esc(o[1]) + '</label></div>';
+    });
+    el.innerHTML = h;
+    if (t === 'checkbox') el.addEventListener('change', function (e) {
+      var x = e.target; if (!x.checked) return;
+      el.querySelectorAll('input').forEach(function (i) {
+        if (i !== x && (EX.indexOf(x.value) > -1 || EX.indexOf(i.value) > -1)) i.checked = false;
+      });
+    });
+  });
+}
+function has(k, v) { var a = A[k]; return Array.isArray(a) ? a.indexOf(v) > -1 : a === v; }
+function isNose(k) { return has(k, 'nose'); }
+function noseCount() { return DK.filter(isNose).length; }
+function expl(d) { if (d.open) { EXPL++; log(); } }
+
+/* ---------- navigation ---------- */
+function pages() { return [].slice.call(document.querySelectorAll('.page')); }
+function cur() { return document.querySelector('.page--active'); }
+function show(id) {
+  pages().forEach(function (p) { p.classList.remove('page--active'); });
+  var el = $(id);
+  el.classList.add('page--active');
+  var h = el.querySelector('h1');
+  BASE = (h ? h.textContent : 'Incorporar un servicio') + ' – gob.do';
+  document.title = BASE;
+  if (id === 'page-comprobar') renderCheck();
+  if (id === 'page-hoja') renderRoad();
+  log();
+  window.scrollTo(0, 0);
+  if (h && hist.length) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+}
+function go(id) { hist.push(cur().id); show(id); }
+function back() { ret = null; var id = hist.pop(); if (id) show(id); }
+function next() {
+  var ps = pages(), i = ps.indexOf(cur()), t = ret;
+  if (!t) { do { i++; } while (ps[i].classList.contains('page--help')); t = ps[i].id; }
+  ret = null; go(t);
+}
+function change(id) { ret = 'page-comprobar'; go(id); }
+
+/* ---------- validation: error summary + inline error, on submit ---------- */
+function sub(f) {
+  var p = f.closest('.page'), errs = [];
+  p.querySelectorAll('.gobdo-error-summary,.gobdo-error-message').forEach(function (n) { n.remove(); });
+  p.querySelectorAll('[data-req]').forEach(function (g) {
+    var ins = g.querySelectorAll('input,textarea,select'), ok = false, h = g.querySelector('.gobdo-hint'), base = h && h.id ? h.id : '';
+    ins.forEach(function (i) {
+      i.removeAttribute('aria-invalid'); i.classList.remove('gobdo-input--error');
+      if (base) i.setAttribute('aria-describedby', base); else i.removeAttribute('aria-describedby');
+      if (i.type === 'checkbox' || i.type === 'radio') { if (i.checked) ok = true; } else if (i.value.trim()) ok = true;
+    });
+    if (ok) return;
+    var m = document.createElement('span');
+    m.className = 'gobdo-error-message'; m.id = 'err-' + g.id;
+    m.innerHTML = '<span class="gobdo-visually-hidden">Error: </span>' + esc(g.dataset.req);
+    var at = g.querySelector('.gobdo-options,textarea,select,input');
+    at.parentNode.insertBefore(m, at);
+    ins.forEach(function (i) {
+      i.setAttribute('aria-invalid', 'true');
+      i.setAttribute('aria-describedby', (base ? base + ' ' : '') + m.id);
+      if (i.type !== 'checkbox' && i.type !== 'radio') i.classList.add('gobdo-input--error');
+    });
+    errs.push([ins[0].id, g.dataset.req]);
+  });
+  if (errs.length) {
+    var s = document.createElement('div');
+    s.className = 'gobdo-error-summary'; s.setAttribute('role', 'alert'); s.tabIndex = -1;
+    s.innerHTML = '<h2>Hay un problema</h2><ul>' + errs.map(function (e) { return '<li><a href="#' + e[0] + '" onclick="$(\'' + e[0] + '\').focus();return false;">' + esc(e[1]) + '</a></li>'; }).join('') + '</ul>';
+    f.parentNode.insertBefore(s, f);
+    document.title = 'Error: ' + BASE;
+    window.scrollTo(0, 0); s.focus();
+    return false;
+  }
+  var d = {};
+  f.querySelectorAll('input,textarea,select').forEach(function (i) {
+    var n = i.name; if (!n) return;
+    if (i.type === 'checkbox') { d[n] = d[n] || []; if (i.checked) d[n].push(i.value); }
+    else if (i.type === 'radio') { if (d[n] === undefined) d[n] = ''; if (i.checked) d[n] = i.value; }
+    else d[n] = i.value.trim();
+  });
+  for (var k in d) A[k] = d[k];
+  var m2 = /^page-d(\d)$/.exec(p.id);
+  if (HELPON && m2 && isNose(DK[+m2[1] - 1])) { go('page-h' + m2[1]); return false; }
+  next();
+  return false;
+}
+
+/* ---------- Compruebe sus respuestas ---------- */
+function row(k, v, p) {
+  return '<div class="gobdo-summary-list__row"><div class="gobdo-summary-list__key">' + k + '</div><div class="gobdo-summary-list__value">' + (v ? esc(v) : '—') + '</div><div class="gobdo-summary-list__actions">' + (p ? '<a href="#" onclick="change(\'' + p + '\');return false;">Cambiar<span class="gobdo-visually-hidden"> ' + k + '</span></a>' : '') + '</div></div>';
+}
+function renderCheck() {
+  var r = '';
+  r += row('Servicio', A.servicio, 'page-servicio');
+  r += row('Experiencia con gob.do', lab('EXP', A.exp), 'page-exp');
+  r += row('Cómo empezaría hoy', A.hoy, 'page-hoy');
+  if (DIAG) {
+    r += row('Con la guía: qué haría primero', A.g_paso, 'page-plan');
+    r += row('Con la guía: quién participaría', A.g_quien, 'page-plan');
+    r += row('Con la guía: cuándo pediría ayuda', A.g_ayuda, 'page-plan');
+    var T = ['Tipo de servicio', 'Cómo se hace hoy', 'Sistemas que usa', 'Quién podría trabajar en esto', 'Datos de otras instituciones', 'Documento que respalda el servicio', 'Lo que podría hacer el equipo'];
+    DK.forEach(function (k, i) { r += row(T[i], lab(DQ[i][1], A[k]), 'page-d' + (i + 1)); });
+    r += row('Preguntas con «No lo sé»', noseCount() + ' de 7', null);
+  }
+  r += row('Primer paso', A.paso, 'page-primer');
+  r += row('Quién participaría', A.quien, 'page-primer');
+  r += row('Qué puede hacer ya su equipo', A.puede, 'page-puede');
+  r += row('Qué le falta', A.falta, 'page-falta');
+  r += row('Cuándo pediría ayuda', lab('CUANDO', A.cuando), 'page-ayuda');
+  r += row('A quién o a dónde acudiría', A.donde, 'page-ayuda');
+  if (DIAG) r += row('Qué haría distinto', A.cambio, 'page-cambio');
+  r += row('Qué tan claro le quedó', [lab('CLAR', A.clar), A.clarwhy ? '«' + A.clarwhy + '»' : ''].filter(Boolean).join(' · '), 'page-clar');
+  $('check-list').innerHTML = r;
+}
+
+/* ---------- roadmap: rules are invented, illustrative, pending OGTIC ---------- */
+var FAKE = '<span class="fake-data">ESTIMACIÓN ILUSTRATIVA</span>';
+var ROLE = { tipo: 'quien dirige el servicio', dig: 'el personal que atiende el trámite', sist: 'el área de tecnología', gente: 'la dirección de su institución', dep: 'el área de tecnología', base: 'el área jurídica', cap: 'quien dirige el servicio y el área de tecnología' };
+var QTXT = { tipo: 'qué tipo de servicio quiere incorporar', dig: 'cómo se hace hoy el servicio', sist: 'qué sistemas usa el equipo', gente: 'quién podría trabajar en esto', dep: 'qué datos de otras instituciones necesita', base: 'si el servicio tiene un documento que lo respalde', cap: 'qué tareas puede hacer el equipo' };
+var DEPL = { cedula: 'la cédula (JCE, con GobID)', rnc: 'el RNC (DGII)', vehiculo: 'los datos de vehículos o licencias (INTRANT)', pago: 'el pago (pasarela de pagos del Estado)', otra: 'los datos de otra institución' };
+var SUP = [
+  ['Por su cuenta, con guía y plantillas', 'Usted sigue los pasos con los recursos de autoservicio. Pide ayuda solo si se bloquea.'],
+  ['Orientación de un especialista de OGTIC', 'Una conversación al inicio para confirmar los pasos y revisar las dependencias.'],
+  ['Acompañamiento cercano', 'Un especialista acompaña las etapas principales, no solo el inicio.']
+];
+function renderRoad() {
+  var st = [], fal = [], ask = [], why = [], sc = 0, gente = A.gente || [], sist = A.sist || [], cap = A.cap || [], dep = A.dep || [];
+  function add(t, who, res, ap) { st.push({ t: t, who: who, res: res, ap: ap }); }
+  if (!isNose('gente') && gente.indexOf('tiempo') < 0) {
+    add('Asigne a una persona con tiempo para esto', 'Quien dirige el servicio', 'Tiempo de al menos una persona. Cuánto, lo confirma OGTIC.', 'Por su cuenta');
+    sc++; why.push('Nadie tiene tiempo asignado');
+  }
+  add('Describa el servicio en una página: qué pide, qué cuesta, cuánto tarda y quién lo resuelve', 'Quien conoce el trámite en la práctica', 'Una plantilla de descripción (por confirmar con OGTIC)', 'Por su cuenta');
+  if (has('dig', 'papel') || sist.indexOf('ninguno') > -1) add('Decida qué parte del trámite pasará a línea. Si no tiene sistema propio, OGTIC podría alojar ese paso (por confirmar)', 'Quien dirige el servicio y OGTIC', 'Una conversación con OGTIC', 'Orientación');
+  if (sist.indexOf('hojas') > -1) add('Defina cómo atenderá a mano las solicitudes mientras tanto (canal de respaldo)', 'Personal que atiende el trámite', 'Un procedimiento escrito', 'Por su cuenta');
+  if (sist.indexOf('propio') > -1) add('Pregunte a su equipo técnico si el sistema puede conectarse con gob.do. Pida una prueba en vivo, no solo un papel', 'Personal técnico', 'Acceso al sistema y a su documentación', 'Orientación');
+  if (sist.indexOf('proveedor') > -1) add('Hable con el proveedor del sistema: ¿puede dar una conexión? ¿Quién tiene el código?', 'Quien contrató al proveedor', 'El contrato y un contacto del proveedor', 'Orientación');
+  dep.forEach(function (d) { if (DEPL[d]) add('Averigüe cómo obtener ' + DEPL[d] + '. Pida el permiso o convenio y una prueba que funcione', 'Quien dirige el servicio y el área de tecnología', 'Contacto en la institución dueña del dato', 'Orientación'); });
+  if (has('base', 'si')) add('Tenga a mano el documento que respalda el servicio', 'Área jurídica', 'La norma, resolución o reglamento', 'Por su cuenta');
+  else if (has('base', 'no')) add('Averigüe si el servicio necesita un documento que lo respalde. Por confirmar con el MAP: todavía no es un requisito', 'Área jurídica', 'Consulta al MAP', 'Orientación');
+  if (!isNose('cap') && cap.length) {
+    var CL = { contenido: 'escribir el contenido', formulario: 'preparar el formulario', api: 'conectar sistemas', pruebas: 'probar antes de publicar', atencion: 'atender dudas después de publicar' };
+    Object.keys(CL).forEach(function (k) { if (cap.indexOf(k) < 0) fal.push('Su equipo no marcó «' + CL[k] + '». Piense quién lo haría o pida apoyo.'); });
+  }
+  DK.forEach(function (k, i) {
+    if (!isNose(k)) return;
+    var hv = HELPON ? A['h' + (i + 1)] : '', hl = hv && hv !== 'nose' ? ' Usted dijo: «' + lab('H' + (i + 1), hv) + '».' : '';
+    ask.push('Falta averiguar ' + QTXT[k] + '. Pregunte a ' + ROLE[k] + '.' + hl);
+  });
+  var nn = noseCount();
+  if (nn) { sc += Math.min(2, nn); why.push('Contestó «No lo sé» ' + nn + (nn === 1 ? ' vez' : ' veces')); }
+  if (!isNose('gente') && gente.length && gente.indexOf('tecprop') < 0 && gente.indexOf('prov') < 0) { sc++; why.push('No hay personal técnico ni proveedor'); }
+  if (sist.length && (sist.indexOf('hojas') > -1 || sist.indexOf('ninguno') > -1) && sist.indexOf('propio') < 0 && sist.indexOf('proveedor') < 0) { sc++; why.push('No tiene sistema de gestión'); }
+  if (A.exp === 'nunca' || A.exp === 'conoce') { sc++; why.push('Todavía no ha incorporado un servicio'); }
+  if (sist.indexOf('propio') > -1 && gente.indexOf('tecprop') > -1) { sc--; why.push('Tiene sistema propio y personal técnico (resta un punto)'); }
+  sc = Math.max(0, sc);
+  var lv = sc <= 1 ? 0 : sc <= 3 ? 1 : 2;
+  var h = '<h1>Su recorrido de incorporación</h1><p>Servicio: <strong>' + esc(A.servicio) + '</strong></p>';
+  h += '<div class="gobdo-callout"><p>' + FAKE + ' Este recorrido es un ejemplo hecho con reglas inventadas para la prueba. OGTIC todavía no lo ha confirmado. Los plazos y los costos no se muestran porque no los conocemos.</p></div>';
+  h += '<h2>Pasos, en orden</h2><ol class="rm-steps">' + st.map(function (s, i) {
+    return '<li><strong>' + esc(s.t) + '</strong>' + (i === 0 ? '<span class="rm-first">PRIMER PASO</span>' : '') + '<dl><dt>Quién</dt><dd>' + esc(s.who) + '</dd><dt>Qué necesita</dt><dd>' + esc(s.res) + '</dd><dt>Apoyo</dt><dd>' + esc(s.ap) + '</dd></dl></li>';
+  }).join('') + '</ol>';
+  if (ask.length) h += '<h2>Lo que falta por averiguar</h2><ul class="gobdo-list">' + ask.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  if (fal.length) h += '<h2>Lo que su equipo todavía no tiene</h2><ul class="gobdo-list">' + fal.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  h += '<h2>Apoyo que le sugerimos</h2><p class="rm-note">' + FAKE + ' OGTIC todavía no confirma cuáles de estas opciones existen.</p>';
+  h += SUP.map(function (s, i) { return '<div class="rm-support' + (i === lv ? ' rm-support--on' : '') + '"><strong>' + esc(s[0]) + '</strong>' + (i === lv ? ' · <em>Sugerido para usted</em>' : '') + '<p>' + esc(s[1]) + '</p></div>'; }).join('');
+  h += '<details><summary>Por qué le sugerimos esto</summary><p>' + (why.length ? esc(why.join('. ')) + '.' : 'Ninguna de sus respuestas pide más apoyo.') + ' Puntos: ' + sc + '. Es una regla de ejemplo, no una evaluación de su institución.</p></details>';
+  $('road').innerHTML = h;
+}
+
+/* ---------- assumptions panel (team-facing) ---------- */
+var AS = [
+  ['users', 'Staff who incorporate or digitise services (not directors) are the right audience, with a spread of experience: never started, interrupted attempt, completed. At least one team with no technical staff.'],
+  ['users', 'Participants can name a real service and say how they would start today before seeing anything. The "hoy" page records that decision first.'],
+  ['users', 'Terms such as "digitalización", "sistema de gestión", "API" or "validaciones" are understood without help. Count questions asked and help the facilitator had to give.'],
+  ['users', '"No lo sé" is chosen honestly, not avoided to look competent. Each "No lo sé" is data, not a failure.'],
+  ['users', 'Declared clarity (1–5) is weak evidence. Observed capability is what they state they can do, what is missing and where they would ask, checked against the OGTIC specialist.'],
+  ['users', 'The session fits 30–45 minutes. If it overruns, drop the sign-in and the experience pages first.'],
+  ['inst', "One person can answer for the service without consulting colleagues. Their answers may be one view of the service, not the institución's."],
+  ['inst', 'Staff accept being placed in a support level without reading it as a judgement of their capacity.'],
+  ['ogtic', 'OGTIC offers three support options (por su cuenta, orientación de un especialista, acompañamiento cercano). ILLUSTRATIVE, not confirmed. Pending OGTIC confirmation.'],
+  ['ogtic', 'The rules that turn answers into steps and a support level are invented here. A specialist may weigh the answers differently. The contrast with the specialist tests this.'],
+  ['ogtic', 'OGTIC could host a step for an institución with no system of its own. Shown as "por confirmar".'],
+  ['ogtic', 'Dependencies named (cédula via JCE and GobID, RNC via DGII, INTRANT records, pasarela de pagos del Estado) are available to every service. Availability per institución is unconfirmed. Ask for a live endpoint or a signed convenio, not a certificate.'],
+  ['ogtic', 'Staff sign in with GobID or an institutional SSO. Which is allowed for staff is open. The sign-in here is simulated.'],
+  ['policy', 'Any legal prerequisite (a norma, resolución or reglamento backing the service) must be confirmed with MAP before it is shown as mandatory. The prototype shows it as "por confirmar", never as required.'],
+  ['policy', "In a real version, who sees an institución's self-assessment (OGTIC only, other institutions, leadership) is a policy decision. A gap profile is sensitive. No legal citation made, none checked."],
+  ['data', 'Seven questions are the minimum needed to recommend a route. Unknown. The test shows which answers actually drive the roadmap.'],
+  ['data', 'The score thresholds for the support level (up to 1, 2 to 3, 4 or more) are an UNSOURCED PLACEHOLDER. Tune them only against specialist judgement.'],
+  ['data', 'Participants type real service names. Free text may hold personal or internal data despite the warning. Keep nothing, record by participant code.'],
+  ['gap', 'Not opened in a browser, not tested on a phone, a slow connection or with a screen reader.'],
+  ['gap', 'The roadmap card list and the exclusive "No lo sé" checkbox are not in the house style. Built from tokens. Candidate patterns.'],
+  ['gap', 'No timings, costs or effort estimates in the roadmap, deliberately. No baseline exists.'],
+  ['gap', 'Answers are in memory only. A refresh restarts the session.']
+].concat(CFG.extra);
+function log() {
+  var n = noseCount();
+  $('as-log').innerHTML = '<strong>Session log (live)</strong><br>«No lo sé» answers: ' + (DIAG ? n + ' of 7' : 'n/a (no diagnosis in V2)') + '<br>Inline explanations opened: ' + (HELPON ? EXPL : 'n/a') + '<br>Help questions reached: ' + (HELPON ? n : 'n/a') + '<br>Facilitator: also log help you gave aloud (not captured here).';
+}
+function buildAs() {
+  var G = { users: 'About the users', inst: 'About the institución', ogtic: 'About the platform and OGTIC', policy: 'About policy', data: 'About the data', gap: 'Known gaps' };
+  var T = { users: 'VERIFY WITH USERS', inst: 'VERIFY WITH INSTITUCIÓN', ogtic: 'VERIFY WITH OGTIC', policy: 'VERIFY WITH POLICY', data: 'VERIFY WITH DATA', gap: 'KNOWN GAP' };
+  var h = '';
+  Object.keys(G).forEach(function (k) {
+    var l = AS.filter(function (a) { return a[0] === k; });
+    if (!l.length) return;
+    h += '<h3>' + G[k] + '</h3><ul>' + l.map(function (a) { return '<li><span class="verify-tag verify-tag--' + k + '">[' + T[k] + ']</span> ' + esc(a[1]) + '</li>'; }).join('') + '</ul>';
+  });
+  $('as-body').innerHTML = h;
+  $('as-btn').textContent = 'Show assumptions (' + AS.length + ')';
+  $('as-hyp').textContent = 'Hypothesis: ' + CFG.hyp;
+  $('variant-name').textContent = 'Variant ' + CFG.v + ' of 3 · ' + CFG.name;
+}
+function toggleAssumptions() {
+  var p = $('assumptions'), open = p.classList.toggle('drimstack-assumptions--open');
+  p.setAttribute('aria-hidden', !open);
+  $('as-btn').setAttribute('aria-expanded', open);
+  (open ? $('as-close') : $('as-btn')).focus();
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('assumptions').classList.contains('drimstack-assumptions--open')) toggleAssumptions(); });
+
+buildPages(); opts(); buildAs(); log();
+</script>
+
+</body>
+</html>
