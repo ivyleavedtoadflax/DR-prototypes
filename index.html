@@ -55,6 +55,10 @@
     <button type="button" role="tab" id="tab-negocio" aria-controls="p-negocio" aria-selected="false" tabindex="-1">Empezar un negocio</button>
     <button type="button" role="tab" id="tab-uso-de-suelo" aria-controls="p-uso-de-suelo" aria-selected="false" tabindex="-1">Uso de Suelo (ADN)</button>
     <button type="button" role="tab" id="tab-analitica" aria-controls="p-analitica" aria-selected="false" tabindex="-1">Analítica como servicio</button>
+    <button type="button" role="tab" id="tab-ahorro" aria-controls="p-ahorro" aria-selected="false" tabindex="-1">Ahorro como incentivo</button>
+    <button type="button" role="tab" id="tab-integracion" aria-controls="p-integracion" aria-selected="false" tabindex="-1">Integración por perfiles</button>
+    <button type="button" role="tab" id="tab-sandbox" aria-controls="p-sandbox" aria-selected="false" tabindex="-1">Sandbox de servicios</button>
+    <button type="button" role="tab" id="tab-diagnostico" aria-controls="p-diagnostico" aria-selected="false" tabindex="-1">Diagnóstico de incorporación</button>
   </div>
 
   <section class="project" id="p-negocio" role="tabpanel" aria-labelledby="tab-negocio">
@@ -126,6 +130,81 @@
     <a class="card" href="build-analitica-como-servicio/prototype-3-datos-luego-recomendaciones/index.html">
       <h3>3 · Datos, luego recomendaciones</h3>
       <p>Primero decide con los datos y después ve las recomendaciones. Puede reordenar sus prioridades y decir qué cambió y por qué.</p>
+    </a>
+  </section>
+
+  <section class="project" id="p-ahorro" role="tabpanel" aria-labelledby="tab-ahorro">
+    <h2>Ahorro como incentivo <span class="tag">Instituciones</span></h2>
+    <p class="sub">Experimento 2: ¿una institución reutiliza las capacidades compartidas de gob.do (notificaciones, pagos, firma digital, identidad) si ve el ahorro en tiempo, esfuerzo y costo? Todas las cifras son ficticias.</p>
+
+    <a class="card" href="build-ahorro-como-incentivo/prototype-1-elige-primero-compara-despues/index.html">
+      <h3>1 · Elige primero, compara después</h3>
+      <p>Primero elige sin cifras, luego ve la comparación de esfuerzo y costo y vuelve a elegir. ¿Qué cambió y por qué?</p>
+    </a>
+
+    <a class="card" href="build-ahorro-como-incentivo/prototype-2-comparacion-desde-el-inicio/index.html">
+      <h3>2 · Comparación desde el inicio</h3>
+      <p>Cada capacidad con sus cifras al lado desde la primera vista, y una sola elección.</p>
+    </a>
+
+    <a class="card" href="build-ahorro-como-incentivo/prototype-3-supuestos-visibles-y-editables/index.html">
+      <h3>3 · Supuestos visibles y editables</h3>
+      <p>Igual que la 2, más una pestaña donde puede cambiar los supuestos del cálculo y recalcular. ¿Qué cifras se creen?</p>
+    </a>
+  </section>
+
+  <section class="project" id="p-integracion" role="tabpanel" aria-labelledby="tab-integracion">
+    <h2>Integración por perfiles <span class="tag">Instituciones</span></h2>
+    <p class="sub">Experimento 3: dos vías para poner un servicio en gob.do, una pantalla de configuración visual o una API con SDK. ¿Cómo se orienta a cada equipo hacia la suya? La API y el SDK son inventados.</p>
+
+    <a class="card" href="build-integracion-por-perfiles/prototype-1-selector-neutral/index.html">
+      <h3>1 · Selector neutral</h3>
+      <p>Las dos vías lado a lado con una comparación sencilla, sin consejo. Usted elige.</p>
+    </a>
+
+    <a class="card" href="build-integracion-por-perfiles/prototype-2-via-recomendada/index.html">
+      <h3>2 · Vía recomendada</h3>
+      <p>Tres preguntas sobre su equipo y una vía recomendada, con las dos vías visibles debajo.</p>
+    </a>
+
+    <a class="card" href="build-integracion-por-perfiles/prototype-3-portada-por-perfil/index.html">
+      <h3>3 · Portada por perfil</h3>
+      <p>Dos puertas de entrada según el perfil del equipo, sin página de comparación.</p>
+    </a>
+  </section>
+
+  <section class="project" id="p-sandbox" role="tabpanel" aria-labelledby="tab-sandbox">
+    <h2>Sandbox de servicios <span class="tag">Instituciones</span></h2>
+    <p class="sub">Experimento 4: un entorno de prueba donde el personal configura un servicio de ejemplo y ve cómo lo vería la ciudadanía antes de publicarlo. El servicio y la institución son inventados.</p>
+
+    <a class="card" href="build-sandbox-servicios/prototype-1-sandbox-interactivo/index.html">
+      <h3>1 · Sandbox interactivo</h3>
+      <p>Configure el servicio, véalo como lo vería la ciudadanía y revise lo que falta. Se puede reiniciar.</p>
+    </a>
+
+    <a class="card" href="build-sandbox-servicios/prototype-2-descripcion-y-vista-estatica/index.html">
+      <h3>2 · Descripción y vista estática</h3>
+      <p>El mismo caso como descripción y vista fija. No se puede editar: es el control.</p>
+    </a>
+  </section>
+
+  <section class="project" id="p-diagnostico" role="tabpanel" aria-labelledby="tab-diagnostico">
+    <h2>Diagnóstico de incorporación <span class="tag">Instituciones</span></h2>
+    <p class="sub">Experimento 5: un autodiagnóstico corto que devuelve una hoja de ruta personalizada para incorporar servicios a gob.do. Los pasos y niveles de apoyo son ilustrativos, pendientes de confirmar con OGTIC.</p>
+
+    <a class="card" href="build-diagnostico-incorporacion/prototype-1-autodiagnostico-hoja-de-ruta/index.html">
+      <h3>1 · Autodiagnóstico y hoja de ruta</h3>
+      <p>Siete preguntas sobre su institución y una hoja de ruta con los siguientes pasos y el apoyo disponible.</p>
+    </a>
+
+    <a class="card" href="build-diagnostico-incorporacion/prototype-2-guia-general/index.html">
+      <h3>2 · Guía general</h3>
+      <p>Control: una sola guía general para todos, sin diagnóstico ni hoja de ruta.</p>
+    </a>
+
+    <a class="card" href="build-diagnostico-incorporacion/prototype-3-diagnostico-asistido/index.html">
+      <h3>3 · Diagnóstico asistido</h3>
+      <p>Como la 1, con una explicación en cada pregunta y ayuda cuando responde «No lo sé».</p>
     </a>
   </section>
 
