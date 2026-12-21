@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capacidades compartidas de gob.do – gob.do</title>
+<!--
+  drimstack prototype – Variant 3 of 3 – Supuestos de cálculo visibles y editables (tests credibility)
+  Experimento 2: Ahorro como incentivo para reutilizar capacidades compartidas
+  Anchored to the drimstack service standards (references/dr-service-standards.md):
+    1 (meet user needs)
+    3 (everyone can use it)
+    4 (simple, relatable language)
+    5 (works first time)
+    7 (open, interoperable platforms)
+    11 (privacy and security – no real data)
+    13 (measurable)
+  Anchored to GOV.UK Design Principles 1, 2, 4, 6, 7
+  Users are institutional staff, not citizens. Assumptions surfaced in the right-hand panel.
+  This is a prototype. ALL FIGURES ARE INVENTED (DATOS FICTICIOS / ESTIMACIÓN ILUSTRATIVA).
+  Nothing is saved or sent anywhere. Edits to the figures live in memory only.
+  Capability descriptions are hypothetical and unconfirmed by OGTIC.
+  Firma digital deliberately does NOT favour reuse in the invented numbers (probe, see assumptions.md).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gobdo-navy: #003876; --gobdo-navy-dark: #00274F; --gobdo-red: #D50910; --gobdo-red-dark: #A50710;
+  --gobdo-off-white: #F7F7F7; --gobdo-charcoal: #212529; --gobdo-white: #FFFFFF;
+  --gobdo-grey-light: #DDDDDD; --gobdo-grey-mid: #6B6B6B; --gobdo-green: #2CB34A;
+  --gobdo-success-bg: #E9F7EC; --gobdo-bluegrey: #194A84;
+}
+[hidden] { display: none !important; }
+html { font-size: 16px; }
+body { font-family: 'Poppins', system-ui, sans-serif; background: var(--gobdo-off-white); color: var(--gobdo-charcoal); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+:focus-visible { outline: 3px solid var(--gobdo-bluegrey); outline-offset: 2px; }
+.drimstack-banner :focus-visible, .gobdo-footer :focus-visible, .drimstack-assumptions__close:focus-visible { outline-color: var(--gobdo-white); }
+.gobdo-official-banner { background: var(--gobdo-navy); color: var(--gobdo-white); font-size: 13px; padding: 8px 24px; text-align: center; letter-spacing: 0.5px; }
+.gobdo-header { background: var(--gobdo-navy); padding: 18px 24px; display: flex; align-items: center; gap: 24px; border-bottom: 3px solid var(--gobdo-red); }
+.gobdo-header__escudo { width: 36px; height: 36px; background: var(--gobdo-white); color: var(--gobdo-navy); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; letter-spacing: 1px; }
+.gobdo-header__title { font-size: 22px; font-weight: 700; color: var(--gobdo-white); text-decoration: none; }
+.gobdo-header__service { font-size: 14px; color: var(--gobdo-white); margin-left: auto; }
+.gobdo-status-banner--alfa { background: var(--gobdo-white); padding: 12px 24px; font-size: 15px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--gobdo-grey-light); }
+.gobdo-status-banner--alfa strong { background: var(--gobdo-charcoal); color: var(--gobdo-white); padding: 3px 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+.drimstack-banner { background: var(--gobdo-charcoal); color: var(--gobdo-white); padding: 10px 24px; font-size: 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.drimstack-banner__variant { font-weight: 600; }
+.drimstack-banner button { background: var(--gobdo-red); color: var(--gobdo-white); border: 0; padding: 6px 14px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
+main.gobdo-container { max-width: 720px; width: 100%; margin: 32px auto; padding: 0 24px; flex: 1; }
+main.gobdo-container--wide { max-width: 1080px; }
+.gobdo-back-link { display: inline-block; color: var(--gobdo-navy); margin-bottom: 24px; font-size: 16px; text-decoration: underline; cursor: pointer; background: none; border: 0; padding: 0; font-family: inherit; }
+.gobdo-back-link::before { content: "← "; }
+h1, legend.gobdo-legend-h1 { font-size: 34px; font-weight: 700; line-height: 1.2; margin-bottom: 20px; color: var(--gobdo-navy); display: block; }
+legend.gobdo-legend-h1 h1 { font-size: inherit; margin: 0; }
+h1:focus { outline: none; }
+h2 { font-size: 22px; font-weight: 600; margin-bottom: 12px; margin-top: 24px; }
+h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+p { margin-bottom: 16px; font-size: 18px; }
+ul.gobdo-list { padding-left: 20px; margin-bottom: 16px; }
+ul.gobdo-list li { font-size: 18px; margin-bottom: 6px; }
+fieldset { border: 0; min-width: 0; }
+legend.gobdo-label { padding: 0; }
+.gobdo-form-group { margin-bottom: 28px; }
+.gobdo-label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 20px; }
+.gobdo-hint { display: block; color: var(--gobdo-grey-mid); margin-bottom: 12px; font-size: 16px; }
+.gobdo-input, .gobdo-select, .gobdo-textarea { width: 100%; max-width: 560px; padding: 10px 12px; font-size: 18px; border: 2px solid var(--gobdo-charcoal); font-family: inherit; background: var(--gobdo-white); }
+.gobdo-input--short { max-width: 200px; }
+.dash-table .gobdo-input { max-width: 110px; padding: 6px 8px; font-size: 16px; }
+.gobdo-textarea { min-height: 120px; display: block; }
+.gobdo-input--error { border-color: var(--gobdo-red); border-width: 4px; }
+.gobdo-options { margin-bottom: 16px; }
+.gobdo-choice { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 8px; background: var(--gobdo-white); border: 2px solid var(--gobdo-grey-light); padding: 10px 12px; }
+.gobdo-choice input { width: 24px; height: 24px; flex: none; margin-top: 2px; accent-color: var(--gobdo-navy); }
+.gobdo-choice label { font-size: 18px; cursor: pointer; flex: 1; }
+.gobdo-error-summary { background: var(--gobdo-white); border: 4px solid var(--gobdo-red); padding: 16px 20px; margin-bottom: 24px; }
+.gobdo-error-summary h2 { margin-top: 0; font-size: 20px; }
+.gobdo-error-summary ul { padding-left: 20px; }
+.gobdo-error-summary a { color: var(--gobdo-red); font-weight: 600; }
+.gobdo-error-message { display: block; color: var(--gobdo-red); font-weight: 600; font-size: 16px; margin-bottom: 8px; }
+.gobdo-visually-hidden { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.gobdo-btn { background: var(--gobdo-red); color: var(--gobdo-white); border: 0; padding: 12px 24px; font-size: 18px; font-weight: 600; cursor: pointer; font-family: inherit; box-shadow: 0 2px 0 var(--gobdo-red-dark); }
+.gobdo-btn:hover { background: var(--gobdo-red-dark); }
+.gobdo-btn:active { transform: translateY(2px); box-shadow: none; }
+.gobdo-btn--secondary { background: var(--gobdo-navy); box-shadow: 0 2px 0 var(--gobdo-navy-dark); }
+.gobdo-btn--secondary:hover { background: var(--gobdo-navy-dark); }
+.gobdo-btn--start { padding: 16px 32px; font-size: 20px; }
+.gobdo-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
+.gobdo-summary-list { border: 1px solid var(--gobdo-grey-light); margin-bottom: 24px; background: var(--gobdo-white); }
+.gobdo-summary-list__row { display: flex; border-bottom: 1px solid var(--gobdo-grey-light); padding: 16px; font-size: 16px; }
+.gobdo-summary-list__row:last-child { border-bottom: 0; }
+.gobdo-summary-list__key { width: 35%; font-weight: 700; padding-right: 12px; }
+.gobdo-summary-list__value { width: 45%; padding-right: 12px; overflow-wrap: anywhere; }
+.gobdo-summary-list__actions { width: 20%; text-align: right; }
+.gobdo-summary-list__actions a { color: var(--gobdo-navy); text-decoration: underline; }
+.gobdo-callout { background: var(--gobdo-white); border-left: 6px solid var(--gobdo-navy); padding: 16px 20px; margin-bottom: 24px; }
+.gobdo-callout p:last-child { margin-bottom: 0; }
+.gobdo-callout--success { background: var(--gobdo-success-bg); border-color: var(--gobdo-green); }
+.gobdo-callout--help { background: var(--gobdo-off-white); border-color: var(--gobdo-charcoal); }
+.gobdo-footer { background: var(--gobdo-navy); color: var(--gobdo-white); padding: 32px 24px; margin-top: 48px; font-size: 14px; }
+.gobdo-footer__inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; }
+.gobdo-footer a { color: var(--gobdo-white); }
+.gobdo-footer__escudo { width: 40px; height: 40px; background: var(--gobdo-white); color: var(--gobdo-navy); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
+.fake-data { display: inline-block; background: var(--gobdo-off-white); border: 1px dashed var(--gobdo-grey-mid); padding: 1px 6px; font-size: 0.8em; font-weight: 700; letter-spacing: 0.5px; }
+.page { display: none; }
+.page--active { display: block; }
+/* comparison (candidate pattern, built from tokens) */
+.dash-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 3px solid var(--gobdo-navy); margin-bottom: 16px; }
+.dash-tabs [role=tab] { flex: none; background: var(--gobdo-white); color: var(--gobdo-navy); border: 2px solid var(--gobdo-navy); border-bottom: 0; padding: 10px 14px; font: 600 15px 'Poppins', system-ui, sans-serif; cursor: pointer; }
+.dash-tabs [aria-selected=true] { background: var(--gobdo-navy); color: var(--gobdo-white); }
+[role=tabpanel] p { font-size: 16px; }
+[role=tabpanel] h2 { font-size: 20px; }
+[role=tabpanel] ul.gobdo-list li { font-size: 16px; }
+details { margin: 12px 0 20px; }
+summary { cursor: pointer; color: var(--gobdo-navy); font-weight: 600; font-size: 16px; }
+.dash-scroll { overflow-x: auto; margin: 8px 0 16px; }
+.dash-table { border-collapse: collapse; width: 100%; min-width: 560px; background: var(--gobdo-white); font-size: 15px; }
+.dash-table th, .dash-table td { border: 1px solid var(--gobdo-grey-light); padding: 8px 10px; text-align: left; vertical-align: top; }
+.dash-table thead th { background: var(--gobdo-navy); color: var(--gobdo-white); }
+.dash-table tbody th { background: var(--gobdo-off-white); width: 22%; }
+.dash-note { font-size: 14px !important; color: var(--gobdo-grey-mid); }
+/* assumptions panel (team-facing) */
+.drimstack-assumptions { position: fixed; right: -440px; top: 0; width: 420px; height: 100vh; background: var(--gobdo-white); border-left: 3px solid var(--gobdo-charcoal); padding: 24px; overflow-y: auto; transition: right 0.25s ease-out; z-index: 100; box-shadow: -2px 0 8px rgba(0,0,0,0.1); visibility: hidden; }
+.drimstack-assumptions--open { right: 0; visibility: visible; }
+.drimstack-assumptions__close { position: absolute; top: 16px; right: 16px; background: var(--gobdo-charcoal); color: var(--gobdo-white); border: 0; width: 32px; height: 32px; font-size: 18px; cursor: pointer; font-family: inherit; }
+.drimstack-assumptions h2 { font-size: 20px; margin-bottom: 12px; margin-top: 0; }
+.drimstack-assumptions p { font-size: 13px; margin-bottom: 12px; }
+.drimstack-assumptions ul { padding-left: 0; list-style: none; }
+.drimstack-assumptions li { margin-bottom: 14px; font-size: 13px; line-height: 1.5; }
+.drimstack-assumptions h3 { font-size: 13px; margin: 18px 0 8px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gobdo-grey-mid); }
+.verify-tag { display: inline-block; background: var(--gobdo-charcoal); color: var(--gobdo-white); font-size: 10px; padding: 2px 6px; font-weight: 700; margin-right: 6px; letter-spacing: 0.5px; }
+.verify-tag--users { background: var(--gobdo-navy); }
+.verify-tag--inst { background: var(--gobdo-bluegrey); }
+.verify-tag--ogtic { background: var(--gobdo-charcoal); }
+.verify-tag--policy { background: var(--gobdo-red); }
+.verify-tag--data { background: #1E7A35; }
+.verify-tag--gap { background: var(--gobdo-grey-mid); }
+@media (max-width: 720px) {
+  main.gobdo-container { padding: 0 16px; margin: 16px auto; }
+  h1, legend.gobdo-legend-h1 { font-size: 26px; }
+  h2 { font-size: 20px; }
+  p, ul.gobdo-list li, .gobdo-choice label { font-size: 17px; }
+  .drimstack-assumptions { width: 100vw; right: -100vw; }
+  .gobdo-summary-list__row { flex-direction: column; }
+  .gobdo-summary-list__key, .gobdo-summary-list__value, .gobdo-summary-list__actions { width: 100%; padding: 4px 0; text-align: left; }
+  .gobdo-header, .drimstack-banner { flex-wrap: wrap; }
+  .gobdo-header__service { margin-left: 0; flex-basis: 100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="gobdo-official-banner">Este es un servicio oficial del Gobierno de la República Dominicana</div>
+
+<header class="gobdo-header">
+  <div class="gobdo-header__escudo" aria-hidden="true">RD</div>
+  <a href="#" class="gobdo-header__title">gob.do</a>
+  <span class="gobdo-header__service">Capacidades compartidas para instituciones</span>
+</header>
+
+<div class="gobdo-status-banner gobdo-status-banner--alfa">
+  <strong>alfa</strong>
+  <span>Versión alfa – esto es un prototipo. Todas las cifras son ficticias. No lo use para decisiones reales.</span>
+</div>
+
+<div class="drimstack-banner" lang="en">
+  <span><span class="drimstack-banner__variant">Variant 3 of 3</span> · Supuestos visibles y editables (calculation assumptions visible and editable, tests credibility)</span>
+  <button type="button" id="as-btn" aria-controls="assumptions" aria-expanded="false" onclick="toggleAssumptions()">Show assumptions</button>
+</div>
+
+<main class="gobdo-container">
+
+  <!-- INICIO -->
+  <section id="page-inicio" class="page page--active">
+    <h1>Reutilice lo que ya existe y ahorre esfuerzo en sus servicios</h1>
+    <p>gob.do reúne capacidades que su institución podría reutilizar en sus servicios, en lugar de desarrollarlas por su cuenta: pagos, firma digital, identidad y notificaciones.</p>
+
+    <div class="gobdo-callout">
+      <p><strong>Esto es una idea que estamos probando.</strong> Lo que verá puede no existir todavía tal como se muestra.</p>
+    </div>
+
+    <h2>Para esta prueba</h2>
+    <p>Le pediremos que decida cómo añadir cuatro funciones a un servicio inventado. <span class="fake-data">DATOS FICTICIOS</span> Veremos juntos unas cifras de ejemplo, y podrá cambiarlas.</p>
+    <p>Dura unos 30 minutos. No hay respuestas correctas: probamos la herramienta, no a usted.</p>
+    <p>No escriba datos de personas reales ni cifras reales de su institución.</p>
+
+    <div class="gobdo-actions">
+      <button type="button" class="gobdo-btn gobdo-btn--start" onclick="go('page-acceso')">Comenzar</button>
+    </div>
+  </section>
+
+  <!-- ACCESO SIMULADO -->
+  <section id="page-acceso" class="page">
+    <button type="button" class="gobdo-back-link" onclick="back()">Volver</button>
+    <form novalidate onsubmit="return sub(this)">
+      <h1>Acceso para instituciones</h1>
+      <div class="gobdo-callout">
+        <p><strong>Acceso simulado.</strong> <span class="fake-data">DATOS FICTICIOS</span> En un servicio real usted entraría con GobID o con el acceso de su institución. Aquí no se comprueba nada.</p>
+      </div>
+      <div class="gobdo-form-group" id="g-correo" data-req="Escriba su correo institucional">
+        <label class="gobdo-label" for="correo">Correo institucional</label>
+        <span class="gobdo-hint" id="h-correo">Ya escribimos uno inventado. Puede dejarlo así.</span>
+        <input class="gobdo-input" id="correo" name="correo" type="text" value="participante@institucion.example" autocomplete="off">
+      </div>
+      <div class="gobdo-form-group" id="g-cargo" data-req="Elija su cargo">
+        <label class="gobdo-label" for="cargo">¿Cuál es su cargo?</label>
+        <select class="gobdo-select" id="cargo" name="cargo">
+          <option value="">Elija una opción</option>
+          <option>Responsable de tecnología</option>
+          <option>Transformación digital</option>
+          <option>Planificación</option>
+          <option>Dirección o quien decide inversión y contratación</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <p class="dash-note">Institución: <span class="fake-data">INSTITUCIÓN FICTICIA</span></p>
+      <div class="gobdo-actions"><button type="submit" class="gobdo-btn">Entrar (simulado)</button></div>
+    </form>
+  </section>
+
+  <!-- SISTEMAS -->
+  <section id="page-sistemas" class="page">
+    <button type="button" class="gobdo-back-link" onclick="back()">Volver</button>
+    <form novalidate onsubmit="return sub(this)">
+      <fieldset id="g-sis" data-req="Elija una opción">
+        <legend class="gobdo-legend-h1"><h1>¿Con qué sistemas ofrece hoy su institución sus servicios en línea?</h1></legend>
+        <span class="gobdo-hint" id="h-sis">Elija una opción.</span>
+        <div class="gobdo-options" data-opts="SIS" data-type="radio" data-name="sis"></div>
+      </fieldset>
+      <div class="gobdo-actions"><button type="submit" class="gobdo-btn">Continuar</button></div>
+    </form>
+  </section>
+
+  <!-- ÚLTIMO CASO -->
+  <section id="page-ultimo" class="page">
+    <button type="button" class="gobdo-back-link" onclick="back()">Volver</button>
+    <form novalidate onsubmit="return sub(this)">
+      <fieldset id="g-ult" data-req="Elija una opción">
+        <legend class="gobdo-legend-h1"><h1>Piense en la última vez que su institución añadió una función a un servicio. ¿Cómo la resolvió?</h1></legend>
+        <span class="gobdo-hint" id="h-ult">Una función es, por ejemplo, cobrar en línea o avisar a las personas. Elija una opción.</span>
+        <div class="gobdo-options" data-opts="ULT" data-type="radio" data-name="ult"></div>
+      </fieldset>
+      <div class="gobdo-form-group" id="g-ultwhy" data-req="Cuéntenos por qué lo resolvieron así">
+        <label class="gobdo-label" for="ultwhy">¿Por qué lo resolvieron así?</label>
+        <textarea class="gobdo-textarea" id="ultwhy" name="ultwhy"></textarea>
+      </div>
+      <div class="gobdo-actions"><button type="submit" class="gobdo-btn">Continuar</button></div>
+    </form>
+  </section>
+
+  <!-- ESCENARIO -->
+  <section id="page-escenario" class="page">
+    <button type="button" class="gobdo-back-link" onclick="back()">Volver</button>
+    <h1>El caso de esta prueba</h1>
+    <p>Una institución ficticia ofrece el servicio inventado «Permiso para actividades en espacios públicos». <span class="fake-data">DATOS FICTICIOS</span> Hoy funciona en el sistema propio de la institución.</p>
+    <p>La dirección le pide un plan para añadir cuatro funciones este año:</p>
+    <ul class="gobdo-list">
+      <li>Avisar a la persona cuando cambia el estado de su solicitud.</li>
+      <li>Cobrar la tarifa del trámite en línea.</li>
+      <li>Firmar la resolución de forma digital.</li>
+      <li>Comprobar quién es la persona que solicita.</li>
+    </ul>
+    <p>Usted decide cómo cubrir cada una. Piense como si fuera su institución y su equipo.</p>
+    <div class="gobdo-actions"><button type="button" class="gobdo-btn" onclick="next()">Continuar</button></div>
+  </section>
+
+  <!-- PRIMERA IDEA (antes de ver nada) -->
+  <section id="page-primera" class="page">
+    <button type="button" class="gobdo-back-link" onclick="back()">Volver</button>
+    <form novalidate onsubmit="return sub(this)">
+      <div class="gobdo-form-group" id="g-primera" data-req="Cuéntenos cómo lo abordaría hoy (o escriba «No sé»)">
+        <h1><label for="primera">Antes de ver nada más, ¿cómo abordaría hoy esas cuatro funciones?</label></h1>
+        <span class="gobdo-hint" id="h-primera">Con lo que ya conoce. Para cada función, diga qué haría y con qué recursos. Si no sabe, escriba «No sé».</span>
+        <textarea class="gobdo-textarea" id="primera" name="primera"></textarea>
+      </div>
+      <div class="gobdo-actions"><button type="submit" class="gobdo-btn">Continuar</button></div>
+    </form>
+  </section>
+
+  <!-- COMPARACIÓN (con supuestos visibles y editables) -->
+  <section id="page-comparar" class="page">
+    <button type="button" class="gobdo-back-link" onclick="back()">Volver</button>
+    <h1>Desarrollar, contratar o reutilizar: qué esfuerzo supone cada opción</h1>
+    <p>Para cada función verá qué hace la capacidad compartida de gob.do y cuánto esfuerzo supone cada opción. Las cifras son una <span class="fake-data">ESTIMACIÓN ILUSTRATIVA</span> Las inventamos para esta prueba. No salen de ningún proyecto real.</p>
+    <p>En la pestaña «Supuestos de cálculo» puede ver cómo se calcularon y cambiarlas. Dígannos en voz alta qué piensa. Una persona-semana es el trabajo de una persona durante una semana.</p>
+    <div class="gobdo-callout gobdo-callout--help">
+      <p>Las capacidades son descripciones de ejemplo, por confirmar con OGTIC. Las cifras suman solo trabajo de personal, más las tarifas que usted escriba en los supuestos.</p>
+    </div>
+    <div class="dash-tabs" role="tablist" aria-label="Secciones de la comparación">
+      <button type="button" role="tab" id="tab-res" aria-controls="tp-res">Resumen</button>
+      <button type="button" role="tab" id="tab-not" aria-controls="tp-not">Notificaciones</button>
+      <button type="button" role="tab" id="tab-pag" aria-controls="tp-pag">Pagos</button>
+      <button type="button" role="tab" id="tab-fir" aria-controls="tp-fir">Firma digital</button>
+      <button type="button" role="tab" id="tab-ide" aria-controls="tp-ide">Identidad</button>
+      <button type="button" role="tab" id="tab-sup" aria-controls="tp-sup">Supuestos de cálculo</button>
+    </div>
+    <div role="tabpanel" id="tp-res" aria-labelledby="tab-res" tabindex="0"></div>
+    <div role="tabpanel" id="tp-not" aria-labelledby="tab-not" tabindex="0"></div>
+    <div role="tabpanel" id="tp-pag" aria-labelledby="tab-pag" tabindex="0"></div>
+    <div role="tabpanel" id="tp-fir" aria-labelledby="tab-fir" tabindex="0"></div>
+    <div role="tabpanel" id="tp-ide" aria-labelledby="tab-ide" tabindex="0"></div>
+    <div role="tabpanel" id="tp-sup" aria-labelledby="tab-sup" tabindex="0">
+      <h2>Supuestos de cálculo</h2>
+      <p><span class="fake-data">ESTIMACIÓN ILUSTRATIVA</span> Con estas cifras calculamos las tablas. Puede cambiarlas y pulsar «Recalcular». Si no sabe qué poner, use cifras de ejemplo: no escriba cifras reales de su institución.</p>
+      <form id="sup" novalidate onsubmit="return recalc(this)">
+        <div id="sup-fields"></div>
+        <details id="sup-det"><summary>Ver y cambiar las cifras de cada función</summary><div id="sup-table"></div></details>
+        <div class="gobdo-actions">
+          <button type="submit" class="gobdo-btn">Recalcular</button>
+          <button type="button" class="gobdo-btn gobdo-btn--secondary" onclick="resetSup()">Volver a las cifras iniciales</button>
+        </div>
+        <p role="status" id="sup-status" class="dash-note"></p>
+      </form>
+    </div>
+    <div class="gobdo-actions"><button type="button" class="gobdo-btn" onclick="next()">Continuar</button></div>
+  </section>
+
+  <!-- CREDIBILIDAD -->
+  <section id="page-cred" class="page">
+    <button type="button" class="gobdo-back-link" onclick="back()">Volver</button>
+    <form novalidate onsubmit="return sub(this)">
+      <fieldset id="g-cred" data-req="Elija un número del 1 al 5">
+        <legend class="gobdo-legend-h1"><h1>¿Cuánto cree usted estas cifras?</h1></legend>
+        <span class="gobdo-hint" id="h-cred">Aunque sean de ejemplo. 1 es no las creo nada. 5 es las creo del todo.</span>
+        <div class="gobdo-options" data-opts="CRED" data-type="radio" data-name="cred"></div>
+      </fieldset>
+      <div class="gobdo-form-group" id="g-credwhy" data-req="Cuéntenos qué cifra le cuesta más creer, o qué le haría creerlas">
+        <label class="gobdo-label" for="credwhy">¿Qué cifra le cuesta más creer? ¿Qué le haría creerlas más?</label>
+        <textarea class="gobdo-textarea" id="credwhy" name="credwhy"></textarea>
+      </div>
+      <div class="gobdo-actions"><button type="submit" class="gobdo-btn">Continuar</button></div>
+    </form>
+  </section>
+
+  <!-- ELECCIÓN -->
+  <section id="page-eleccion" class="page">
+    <button type="button" class="gobdo-back-link" onclick="back()">Volver</button>
+    <form novalidate onsubmit="return sub(this)">
+      <h1>¿Cómo cubriría cada función?</h1>
+      <p class="gobdo-hint">Elija una opción para cada función.</p>
+      <div id="grid2"></div>
+      <div class="gobdo-actions"><button type="submit" class="gobdo-btn">Continuar</button></div>
+    </form>
+  </section>
+
+  <!-- DEFENDER -->
+  <section id="page-defender" class="page">
+    <button type="button" class="gobdo-back-link" onclick="back()">Volver</button>
+    <form novalidate onsubmit="return sub(this)">
+      <div class="gobdo-form-group" id="g-def1" data-req="Cuéntenos qué necesitaría para defender su elección">
+        <h1><label for="def1">¿Qué necesitaría para defender esta elección dentro de su institución?</label></h1>
+        <span class="gobdo-hint" id="h-def1">Por ejemplo, un dato, una aprobación o una persona.</span>
+        <textarea class="gobdo-textarea" id="def1" name="def1"></textarea>
+      </div>
+      <div class="gobdo-form-group" id="g-conf1" data-req="Elija qué seguridad tiene">
+        <label class="gobdo-label" for="conf1">¿Qué seguridad tiene en lo que eligió?</label>
+        <select class="gobdo-select" id="conf1" name="conf1">
+          <option value="">Elija una opción</option>
+          <option value="1">1 – Ninguna seguridad</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 – Mucha seguridad</option>
+        </select>
+      </div>
+      <div class="gobdo-actions"><button type="submit" class="gobdo-btn">Continuar</button></div>
+    </form>
+  </section>
+
+  <!-- FACTORES -->
+  <section id="page-factores" class="page">
+    <button type="button" class="gobdo-back-link" onclick="back()">Volver</button>
+    <form novalidate onsubmit="return sub(this)">
+      <h1>¿Qué pesó más y qué pesó menos en su decisión?</h1>
+      <fieldset class="gobdo-form-group" id="g-mas" data-req="Elija lo que más pesó">
+        <legend class="gobdo-label">Lo que más pesó</legend>
+        <div class="gobdo-options" data-opts="FACT" data-type="radio" data-name="mas"></div>
+      </fieldset>
+      <fieldset class="gobdo-form-group" id="g-menos" data-req="Elija lo que menos pesó" data-diff="mas">
+        <legend class="gobdo-label">Lo que menos pesó</legend>
+        <div class="gobdo-options" data-opts="FACT" data-type="radio" data-name="menos"></div>
+      </fieldset>
+      <div class="gobdo-actions"><button type="submit" class="gobdo-btn">Continuar</button></div>
+    </form>
+  </section>
+
+  <!-- VERIFICAR -->
+  <section id="page-verificar" class="page">
+    <button type="button" class="gobdo-back-link" onclick="back()">Volver</button>
+    <form novalidate onsubmit="return sub(this)">
+      <div class="gobdo-form-group" id="g-verif" data-req="Escriba qué comprobaría (o «Ninguno»)">
+        <h1><label for="verif">Antes de comprometer personal o dinero, ¿qué comprobaría?</label></h1>
+        <span class="gobdo-hint" id="h-verif">Diga qué dato le falta o qué querría confirmar, y con quién. Si no comprobaría nada, escriba «Ninguno».</span>
+        <textarea class="gobdo-textarea" id="verif" name="verif"></textarea>
+      </div>
+      <div class="gobdo-actions"><button type="submit" class="gobdo-btn">Continuar</button></div>
+    </form>
+  </section>
+
+  <!-- BARRERAS -->
+  <section id="page-barreras" class="page">
+    <button type="button" class="gobdo-back-link" onclick="back()">Volver</button>
+    <form novalidate onsubmit="return sub(this)">
+      <fieldset id="g-bar" data-req="Marque al menos una opción">
+        <legend class="gobdo-legend-h1"><h1>Aunque el ahorro fuera real, ¿qué le seguiría frenando?</h1></legend>
+        <span class="gobdo-hint" id="h-bar">Marque todas las que apliquen.</span>
+        <div class="gobdo-options" data-opts="BAR" data-type="checkbox" data-name="bar"></div>
+        <label class="gobdo-label" for="barotro" style="font-size:18px">Otra cosa (opcional)</label>
+        <textarea class="gobdo-textarea" id="barotro" name="barotro"></textarea>
+      </fieldset>
+      <div class="gobdo-actions"><button type="submit" class="gobdo-btn">Continuar</button></div>
+    </form>
+  </section>
+
+  <!-- SIGUIENTE PASO -->
+  <section id="page-siguiente" class="page">
+    <button type="button" class="gobdo-back-link" onclick="back()">Volver</button>
+    <form novalidate onsubmit="return sub(this)">
+      <fieldset id="g-sig" data-req="Elija una opción">
+        <legend class="gobdo-legend-h1"><h1>Después de esta sesión, ¿cuál sería su siguiente paso?</h1></legend>
+        <span class="gobdo-hint" id="h-sig">Elija una opción.</span>
+        <div class="gobdo-options" data-opts="SIG" data-type="radio" data-name="sig"></div>
+      </fieldset>
+      <div class="gobdo-form-group">
+        <label class="gobdo-label" for="sigquien" style="font-size:18px">¿Quién lo haría y para cuándo? (opcional)</label>
+        <textarea class="gobdo-textarea" id="sigquien" name="sigquien"></textarea>
+      </div>
+      <div class="gobdo-actions"><button type="submit" class="gobdo-btn">Continuar</button></div>
+    </form>
+  </section>
+
+  <!-- COMPRUEBE SUS RESPUESTAS -->
+  <section id="page-comprobar" class="page">
+    <button type="button" class="gobdo-back-link" onclick="back()">Volver</button>
+    <h1>Compruebe sus respuestas</h1>
+    <p>Revise que todo esté bien antes de enviar. <span class="fake-data">PROTOTIPO</span> Sus respuestas no se envían a ningún lugar.</p>
+    <div class="gobdo-summary-list" id="check-list"></div>
+    <div class="gobdo-actions"><button type="button" class="gobdo-btn" onclick="next()">Enviar mis respuestas (simulado)</button></div>
+  </section>
+
+  <!-- CONFIRMACIÓN -->
+  <section id="page-confirmacion" class="page">
+    <button type="button" class="gobdo-back-link" onclick="back()">Volver</button>
+    <div class="gobdo-callout gobdo-callout--success">
+      <h1 style="margin-bottom:8px;color:var(--gobdo-charcoal)">Gracias, terminamos</h1>
+      <p>Su número de referencia es <strong class="fake-data">CC-2026-00233 · FICTICIO</strong>. Anótelo si quiere comentar la sesión después.</p>
+    </div>
+    <h2>Qué pasa ahora</h2>
+    <ul class="gobdo-list">
+      <li>Esto fue un prototipo. No se guardó ni se envió nada, tampoco las cifras que cambió.</li>
+      <li>El equipo anotó lo que usted dijo en voz alta. Con eso decidimos qué construir después.</li>
+      <li>No tiene que esperar ninguna respuesta. Si quiere añadir algo, dígaselo ahora a quien dirige la sesión.</li>
+    </ul>
+    <p>Gracias por su tiempo.</p>
+  </section>
+
+</main>
+
+<footer class="gobdo-footer">
+  <div class="gobdo-footer__inner">
+    <div>
+      <p style="margin-bottom:8px"><strong>gob.do</strong> · Portal Único de Servicios</p>
+      <p style="margin-bottom:0;font-size:13px">Prototipo drimstack en el estilo del Portal Único. No es un servicio oficial.</p>
+    </div>
+    <div>
+      <p style="margin-bottom:8px;font-size:14px"><a href="#">Portal Único (gob.do)</a> · <a href="#">Punto GOB</a> · <a href="#">Centro de Contacto *462</a> · <a href="#">Política de privacidad</a></p>
+      <p style="margin-bottom:0;font-size:13px">© 2026 Gobierno de la República Dominicana</p>
+    </div>
+    <div class="gobdo-footer__escudo" aria-hidden="true">RD</div>
+  </div>
+</footer>
+
+<aside id="assumptions" class="drimstack-assumptions" aria-hidden="true" aria-label="Assumptions panel" lang="en">
+  <button type="button" class="drimstack-assumptions__close" id="as-close" onclick="toggleAssumptions()" aria-label="Close assumptions panel">×</button>
+  <h2>Assumptions to verify</h2>
+  <p>Every claim this prototype makes that is not yet evidence-led. Team-facing: keep it closed during sessions (it names the firma digital probe).</p>
+  <div id="as-readout"></div>
+  <div id="as-body"></div>
+</aside>
+
+<script>
+var V = 3;
+var TITLE = 'Capacidades compartidas de gob.do – gob.do';
+var A = {}, hist = [], ret = null, curTitle = TITLE;
+var MARK = '<span class="fake-data">ESTIMACIÓN ILUSTRATIVA</span>';
+function $(i) { return document.getElementById(i); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function n1(x) { return String(Math.round(x * 10) / 10).replace('.', ','); }
+function money(n) { return 'RD$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+/* ---------- invented content (nothing here comes from a real project) ---------- */
+var CAPS = [
+  ['not', 'Notificaciones', 'Avisar a la persona cuando cambia el estado de su solicitud', 'Envía avisos a las personas, por ejemplo cuando cambia el estado de una solicitud, desde un servicio común.'],
+  ['pag', 'Pagos', 'Cobrar la tarifa del trámite en línea', 'Cobra tarifas de trámites en línea a través de la pasarela de pagos del Estado.'],
+  ['fir', 'Firma digital', 'Firmar la resolución de forma digital', 'Permite firmar documentos de forma digital desde su servicio.'],
+  ['ide', 'Identidad', 'Comprobar quién es la persona que solicita', 'Permite que la persona entre con GobID y que su servicio reciba sus datos básicos ya comprobados.']
+];
+var RT = [['propio', 'Desarrollar con su equipo'], ['contratar', 'Contratar o comprar'], ['reusar', 'Reutilizar de gob.do']];
+/* [esfuerzo inicial persona-semanas, semanas hasta usarlo, mantenimiento persona-semanas por año] */
+var D = {
+  not: { propio: [10, 8, 6], contratar: [6, 6, 3], reusar: [3, 3, 1] },
+  pag: { propio: [16, 14, 8], contratar: [10, 10, 4], reusar: [5, 6, 2] },
+  fir: { propio: [12, 12, 5], contratar: [8, 8, 3], reusar: [9, 9, 3] },   /* deliberate probe: reuse does NOT win here */
+  ide: { propio: [14, 12, 6], contratar: [8, 8, 3], reusar: [3, 3, 1] }
+};
+var P = { rate: 25000, years: 3, factor: 1, fee_propio: 0, fee_contratar: 0, fee_reusar: 0 };   /* unsourced placeholders */
+var P0 = JSON.parse(JSON.stringify(P)), D0 = JSON.parse(JSON.stringify(D));
+var PL = { rate: 'Coste de una persona-semana', years: 'Años de mantenimiento', factor: 'Complejidad de su sistema', fee_propio: 'Tarifa anual, desarrollar', fee_contratar: 'Tarifa anual, contratar', fee_reusar: 'Tarifa anual, reutilizar' };
+var TL = ['esfuerzo inicial', 'tiempo', 'mantenimiento'];
+var DEPS = {
+  not: { propio: 'Canal de envío (correo o mensajes) que usted monta o contrata. Plantillas y reglas de envío propias.', contratar: 'Contrato con un proveedor y proceso de compra. Conexión con su sistema.', reusar: 'Acceso a la capacidad compartida y conexión con su sistema. Condiciones de uso por confirmar con OGTIC.' },
+  pag: { propio: 'Acuerdo con una entidad de cobro y revisión de seguridad de pagos.', contratar: 'Contrato con un proveedor de cobros y revisión de seguridad.', reusar: 'Pasarela de pagos del Estado y conexión con su sistema. Condiciones de uso por confirmar con OGTIC.' },
+  fir: { propio: 'Software y certificados de firma. Validez de la firma por comprobar con el área jurídica.', contratar: 'Contrato con un proveedor de firma. Validez de la firma por comprobar con el área jurídica.', reusar: 'Acceso a la firma digital compartida y conexión con su sistema. Validez y condiciones por confirmar.' },
+  ide: { propio: 'Su propio registro de usuarios y claves. Usted guarda y protege los datos personales.', contratar: 'Proveedor de identidad. Los datos personales quedan en manos de un tercero.', reusar: 'GobID: la persona entra con su cédula y no vuelve a escribir sus datos. Conexión con su sistema. Condiciones por confirmar con OGTIC.' }
+};
+function cost(c, r) { var d = D[c][r]; return Math.round((d[0] * P.factor + d[2] * P.years) * P.rate + P['fee_' + r] * P.years); }
+function sumOf(r, f) { return CAPS.reduce(function (s, c) { return s + f(c[0], r); }, 0); }
+
+/* ---------- option lists ---------- */
+var LISTS = {
+  SIS: [['propios', 'Con sistemas propios, que mantiene nuestro equipo o un proveedor'], ['mixto', 'Con una mezcla: sistemas propios y servicios compartidos del Estado'], ['compartidos', 'Casi todo con servicios compartidos del Estado'], ['ninguno', 'Todavía no ofrecemos servicios en línea']],
+  ULT: [['propio', 'La desarrollamos con nuestro equipo'], ['contratar', 'La contratamos o compramos a un proveedor'], ['reusar', 'Reutilizamos algo que ya existía en el Estado u otra institución'], ['ninguna', 'Todavía no hemos resuelto algo así']],
+  RUTA: [['propio', 'Lo desarrollamos con nuestro equipo'], ['contratar', 'Lo contratamos o compramos'], ['reusar', 'Reutilizamos la capacidad compartida de gob.do'], ['tengo', 'Ya lo tenemos resuelto'], ['no', 'No lo haríamos por ahora']],
+  CRED: [['1', '1 – No las creo nada'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5 – Las creo del todo']],
+  FACT: [['coste', 'El coste'], ['tiempo', 'El tiempo'], ['auto', 'La autonomía (decidir y cambiar por nuestra cuenta)'], ['mant', 'El mantenimiento'], ['ctrl', 'El control sobre los datos y el funcionamiento'], ['otro', 'Otra cosa (cuéntela en voz alta)']],
+  BAR: [['aut', 'No tengo autoridad para decidirlo'], ['otra', 'Dependería de otra institución o de otra área'], ['sop', 'No estaría garantizado el soporte'], ['ctrl', 'Perdería control sobre los datos o el funcionamiento'], ['comp', 'Mi sistema actual no se conecta fácilmente'], ['cont', 'Ya tenemos un contrato o una compra en marcha'], ['conf', 'No confío en que el servicio compartido funcione bien'], ['cred', 'No creo las cifras'], ['nada', 'Nada me frenaría']],
+  SIG: [['nada', 'Ninguno por ahora'], ['equipo', 'Hablar con mi equipo'], ['ogtic', 'Pedir más información a OGTIC'], ['decide', 'Pedir una reunión con quien decide'], ['otro', 'Otro (cuéntelo abajo)']]
+};
+function lab(L, v) {
+  if (Array.isArray(v)) return v.map(function (x) { return lab(L, x); }).join('; ');
+  var r = LISTS[L].filter(function (o) { return o[0] === v; })[0];
+  return r ? r[1] : '';
+}
+function grid(el, p) {
+  el.innerHTML = CAPS.map(function (c) {
+    var n = p + c[0];
+    return '<fieldset class="gobdo-form-group" id="g-' + n + '" data-req="Elija una opción para ' + c[1] + '"><legend class="gobdo-label">' + c[1] + '</legend><span class="gobdo-hint" id="h-' + n + '">' + c[2] + '.</span><div class="gobdo-options" data-opts="RUTA" data-type="radio" data-name="' + n + '"></div></fieldset>';
+  }).join('');
+}
+function opts() {
+  document.querySelectorAll('[data-opts]').forEach(function (el) {
+    var t = el.dataset.type, n = el.dataset.name, h = '';
+    LISTS[el.dataset.opts].forEach(function (o, i) {
+      var id = n + '-' + i;
+      h += '<div class="gobdo-choice"><input type="' + t + '" id="' + id + '" name="' + n + '" value="' + o[0] + '"><label for="' + id + '">' + esc(o[1]) + '</label></div>';
+    });
+    el.innerHTML = h;
+  });
+}
+
+/* ---------- comparison ---------- */
+function tbl(h, r) {
+  return '<div class="dash-scroll"><table class="dash-table"><thead><tr>' + h.map(function (x) { return '<th scope="col">' + x + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    r.map(function (x) { return '<tr>' + x.map(function (c, i) { return i ? '<td>' + c + '</td>' : '<th scope="row">' + c + '</th>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+}
+function edited() { return A.edits && A.edits.length ? '<div class="gobdo-callout"><p><strong>Está viendo cifras que usted cambió.</strong> Cambios: ' + esc(A.edits.join('; ')) + '.</p></div>' : ''; }
+function capHTML(c) {
+  var k = c[0], yrs = P.years + (P.years === 1 ? ' año' : ' años');
+  return '<h2>' + c[1] + '</h2><p><strong>Qué hace la capacidad compartida:</strong> ' + c[3] + ' <span class="fake-data">DESCRIPCIÓN ILUSTRATIVA</span></p><p><strong>Lo que necesita su servicio:</strong> ' + c[2] + '. ' + MARK + '</p>' + edited() + tbl(['Qué se compara'].concat(RT.map(function (r) { return r[1]; })), [
+    ['Esfuerzo inicial (persona-semanas)'].concat(RT.map(function (r) { return n1(D[k][r[0]][0] * P.factor); })),
+    ['Tiempo hasta poder usarlo (semanas)'].concat(RT.map(function (r) { return D[k][r[0]][1]; })),
+    ['Mantenimiento por año (persona-semanas)'].concat(RT.map(function (r) { return D[k][r[0]][2]; })),
+    ['Coste de personal estimado a ' + yrs].concat(RT.map(function (r) { return money(cost(k, r[0])); })),
+    ['Qué necesita'].concat(RT.map(function (r) { return DEPS[k][r[0]]; }))
+  ]) + '<p class="dash-note">Calculado con los supuestos de la pestaña «Supuestos de cálculo».</p>';
+}
+function sumHTML() {
+  var yrs = P.years + (P.years === 1 ? ' año' : ' años'), cp = sumOf('propio', cost);
+  return '<h2>Las cuatro funciones juntas</h2><p>Suma de las cuatro funciones, si las cubriera todas de la misma forma. ' + MARK + '</p>' + edited() + tbl(['Qué se compara'].concat(RT.map(function (r) { return r[1]; })), [
+    ['Esfuerzo inicial (persona-semanas)'].concat(RT.map(function (r) { return n1(sumOf(r[0], function (c, x) { return D[c][x][0] * P.factor; })); })),
+    ['Mantenimiento por año (persona-semanas)'].concat(RT.map(function (r) { return sumOf(r[0], function (c, x) { return D[c][x][2]; }); })),
+    ['Coste estimado a ' + yrs + ' (personal más tarifas)'].concat(RT.map(function (r) { return money(sumOf(r[0], cost)); })),
+    ['Diferencia de coste frente a desarrollar'].concat(RT.map(function (r) { return r[0] === 'propio' || !cp ? '—' : Math.round((sumOf(r[0], cost) - cp) / cp * 100) + ' %'; }))
+  ]) + '<p class="dash-note">Calculado con los supuestos de la pestaña «Supuestos de cálculo».</p>' +
+    '<h2>Lo que las cifras no miden</h2><ul class="gobdo-list">' +
+    '<li><strong>Desarrollar con su equipo:</strong> usted decide todo y puede cambiarlo cuando quiera. También asume todo el mantenimiento.</li>' +
+    '<li><strong>Contratar o comprar:</strong> depende de un proveedor y de su contrato. El soporte lo fija el contrato.</li>' +
+    '<li><strong>Reutilizar de gob.do:</strong> depende de un servicio compartido que usted no controla. Soporte, plazos de cambios y compatibilidad con su sistema: por confirmar con OGTIC.</li></ul>';
+}
+function cmpRender() { $('tp-res').innerHTML = sumHTML(); CAPS.forEach(function (c) { $('tp-' + c[0]).innerHTML = capHTML(c); }); }
+
+/* ---------- editable assumptions ---------- */
+function numGroup(id, lab, hint, mn, mx, type) {
+  return '<div class="gobdo-form-group" id="g-' + id + '" data-req="Escriba un número en «' + lab + '»" data-lab="' + lab + '" data-num="' + type + '" data-min="' + mn + '" data-max="' + mx + '">' +
+    '<label class="gobdo-label" for="' + id + '" style="font-size:18px">' + lab + '</label><span class="gobdo-hint" id="h-' + id + '">' + hint + '</span>' +
+    '<input class="gobdo-input gobdo-input--short" id="' + id + '" inputmode="decimal" autocomplete="off"></div>';
+}
+function supForm() {
+  $('sup-fields').innerHTML =
+    numGroup('s-rate', PL.rate + ' (RD$)', 'Valor de ejemplo, sin fuente. Escriba solo números, sin puntos ni comas.', 0, 10000000, 'int') +
+    numGroup('s-years', PL.years, 'Cuántos años quiere contar el mantenimiento. De 1 a 10.', 1, 10, 'int') +
+    numGroup('s-factor', PL.factor, 'Multiplica el esfuerzo inicial. 1 es igual que el ejemplo. 1,5 es un 50 % más de trabajo, por ejemplo por un sistema antiguo.', 0.5, 5, 'dec') +
+    numGroup('s-fee_propio', PL.fee_propio + ' (RD$)', 'Licencias o tarifas por función y por año. Empieza en 0 porque todavía no las conocemos.', 0, 10000000, 'int') +
+    numGroup('s-fee_contratar', PL.fee_contratar + ' (RD$)', 'Igual que arriba, para contratar o comprar.', 0, 10000000, 'int') +
+    numGroup('s-fee_reusar', PL.fee_reusar + ' (RD$)', 'Igual que arriba, para reutilizar. No sabemos si habrá tarifa: escriba lo que supondría.', 0, 10000000, 'int');
+  var h = '<div class="dash-scroll"><table class="dash-table"><thead><tr><th scope="col">Función y opción</th><th scope="col">Esfuerzo inicial (persona-semanas)</th><th scope="col">Tiempo hasta usarlo (semanas)</th><th scope="col">Mantenimiento por año (persona-semanas)</th></tr></thead><tbody>';
+  CAPS.forEach(function (c) {
+    RT.forEach(function (r) {
+      h += '<tr><th scope="row">' + c[1] + ' · ' + r[1] + '</th>';
+      [0, 1, 2].forEach(function (i) {
+        var id = 't-' + c[0] + '-' + r[0] + '-' + i, l = c[1] + ', ' + r[1] + ', ' + TL[i];
+        h += '<td id="g-' + id + '" data-req="Escriba un número en «' + l + '»" data-lab="' + l + '" data-num="int" data-min="0" data-max="520"><input class="gobdo-input" id="' + id + '" aria-label="' + l + '" inputmode="numeric" autocomplete="off"></td>';
+      });
+      h += '</tr>';
+    });
+  });
+  $('sup-table').innerHTML = h + '</tbody></table></div>';
+  fillSup();
+}
+function fillSup() {
+  Object.keys(P).forEach(function (k) { $('s-' + k).value = String(P[k]).replace('.', ','); });
+  CAPS.forEach(function (c) { RT.forEach(function (r) { [0, 1, 2].forEach(function (i) { $('t-' + c[0] + '-' + r[0] + '-' + i).value = D[c[0]][r[0]][i]; }); }); });
+}
+function recalc(f) {
+  if (!validate(f)) return false;
+  var ed = [];
+  Object.keys(P).forEach(function (k) { var v = parseFloat($('s-' + k).value.trim().replace(',', '.')); if (v !== P0[k]) ed.push(PL[k] + ' ' + v); P[k] = v; });
+  CAPS.forEach(function (c) { RT.forEach(function (r) { [0, 1, 2].forEach(function (i) {
+    var v = parseInt($('t-' + c[0] + '-' + r[0] + '-' + i).value.trim(), 10);
+    if (v !== D0[c[0]][r[0]][i]) ed.push(c[1] + ', ' + r[1] + ', ' + TL[i] + ' ' + v);
+    D[c[0]][r[0]][i] = v;
+  }); }); });
+  A.edits = ed; A.recalcs = (A.recalcs || 0) + 1;
+  cmpRender();
+  $('sup-status').textContent = ed.length ? 'Hecho. Recalculamos con ' + ed.length + (ed.length === 1 ? ' cambio' : ' cambios') + '. Vea el resultado en la pestaña Resumen.' : 'Hecho. No cambió ninguna cifra.';
+  return false;
+}
+function resetSup() {
+  P = JSON.parse(JSON.stringify(P0)); D = JSON.parse(JSON.stringify(D0));
+  A.edits = []; A.resets = (A.resets || 0) + 1;
+  fillSup(); cmpRender();
+  $('sup').querySelectorAll('.gobdo-error-summary,.gobdo-error-message').forEach(function (n) { n.remove(); });
+  $('sup-status').textContent = 'Volvimos a las cifras iniciales.';
+}
+function tabs() {
+  var t = [].slice.call(document.querySelectorAll('[role=tab]'));
+  function sel(i, f) {
+    t.forEach(function (b, k) { var on = k === i; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $(b.getAttribute('aria-controls')).hidden = !on; });
+    if (f) t[i].focus();
+  }
+  t.forEach(function (b, i) {
+    b.onclick = function () { sel(i); };
+    b.onkeydown = function (e) {
+      var k = e.key, n = k === 'ArrowRight' ? (i + 1) % t.length : k === 'ArrowLeft' ? (i + t.length - 1) % t.length : k === 'Home' ? 0 : k === 'End' ? t.length - 1 : -1;
+      if (n > -1) { e.preventDefault(); sel(n, 1); }
+    };
+  });
+  sel(0);
+}
+
+/* ---------- navigation ---------- */
+function pages() { return [].slice.call(document.querySelectorAll('.page')); }
+function cur() { return document.querySelector('.page--active'); }
+function show(id) {
+  pages().forEach(function (p) { p.classList.remove('page--active'); });
+  var el = $(id), h = el.querySelector('h1');
+  el.classList.add('page--active');
+  document.querySelector('main').classList.toggle('gobdo-container--wide', id === 'page-comparar');
+  curTitle = (h ? h.textContent.replace(/\s+/g, ' ').trim() + ' – ' : '') + TITLE;
+  document.title = curTitle;
+  if (id === 'page-comprobar') renderCheck();
+  window.scrollTo(0, 0);
+  if (h && hist.length) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+}
+function go(id) { hist.push(cur().id); show(id); }
+function back() { ret = null; var id = hist.pop(); if (id) show(id); }
+function next() { var ps = pages(), t = ret || ps[ps.indexOf(cur()) + 1].id; ret = null; go(t); }
+function change(id) { ret = 'page-comprobar'; go(id); }
+
+/* ---------- validation: error summary + inline error, on submit ---------- */
+function bad(g, pg) {
+  var ins = g.querySelectorAll('input,textarea,select'), ok = false, v = '', ch = g.querySelector('input[type=checkbox],input[type=radio]');
+  ins.forEach(function (i) {
+    if (i.type === 'checkbox' || i.type === 'radio') { if (i.checked) { ok = true; v = i.value; } }
+    else if (!ch && i.value.trim()) { ok = true; v = i.value.trim(); }
+  });
+  if (!ok) return g.dataset.req;
+  if (g.dataset.num) {
+    var isInt = g.dataset.num === 'int';
+    if (!(isInt ? /^\d+$/.test(v) : /^\d+([.,]\d+)?$/.test(v))) return g.dataset.lab + ': escriba solo ' + (isInt ? 'números enteros, sin puntos ni comas' : 'un número, por ejemplo 1,5');
+    var nv = parseFloat(v.replace(',', '.'));
+    if (nv < +g.dataset.min || nv > +g.dataset.max) return g.dataset.lab + ': escriba un número entre ' + String(g.dataset.min).replace('.', ',') + ' y ' + String(g.dataset.max).replace('.', ',');
+  }
+  if (g.dataset.diff) { var o = pg.querySelector('input[name="' + g.dataset.diff + '"]:checked'); if (o && o.value === v) return 'Elija algo distinto a lo que eligió como «lo que más pesó»'; }
+  return '';
+}
+function validate(f) {
+  var pg = f.closest('.page'), errs = [];
+  pg.querySelectorAll('.gobdo-error-summary,.gobdo-error-message').forEach(function (n) { n.remove(); });
+  f.querySelectorAll('[data-req]').forEach(function (g) {
+    var ins = g.querySelectorAll('input,textarea,select'), h = g.querySelector('.gobdo-hint'), base = h && h.id ? h.id : '';
+    ins.forEach(function (i) {
+      i.removeAttribute('aria-invalid'); i.classList.remove('gobdo-input--error');
+      if (base) i.setAttribute('aria-describedby', base); else i.removeAttribute('aria-describedby');
+    });
+    var msg = bad(g, pg);
+    if (!msg) return;
+    var m = document.createElement('span');
+    m.className = 'gobdo-error-message'; m.id = 'err-' + g.id;
+    m.innerHTML = '<span class="gobdo-visually-hidden">Error: </span>' + esc(msg);
+    var at = g.querySelector('.gobdo-options,textarea,select,input');
+    at.parentNode.insertBefore(m, at);
+    ins.forEach(function (i) {
+      i.setAttribute('aria-invalid', 'true');
+      i.setAttribute('aria-describedby', (base ? base + ' ' : '') + m.id);
+      if (i.type !== 'checkbox' && i.type !== 'radio') i.classList.add('gobdo-input--error');
+    });
+    errs.push([ins[0].id, msg]);
+  });
+  if (!errs.length) return true;
+  f.querySelectorAll('details').forEach(function (d) { if (d.querySelector('.gobdo-error-message')) d.open = true; });
+  var s = document.createElement('div');
+  s.className = 'gobdo-error-summary'; s.setAttribute('role', 'alert'); s.tabIndex = -1;
+  s.innerHTML = '<h2>Hay un problema</h2><ul>' + errs.map(function (e) { return '<li><a href="#' + e[0] + '" onclick="$(\'' + e[0] + '\').focus();return false;">' + esc(e[1]) + '</a></li>'; }).join('') + '</ul>';
+  f.parentNode.insertBefore(s, f);
+  document.title = 'Error: ' + curTitle;
+  if (f.id !== 'sup') window.scrollTo(0, 0);
+  s.focus();
+  return false;
+}
+function sub(f) {
+  if (!validate(f)) return false;
+  var d = {};
+  f.querySelectorAll('input,textarea,select').forEach(function (i) {
+    var n = i.name; if (!n) return;
+    if (i.type === 'checkbox') { d[n] = d[n] || []; if (i.checked) d[n].push(i.value); }
+    else if (i.type === 'radio') { if (d[n] === undefined) d[n] = ''; if (i.checked) d[n] = i.value; }
+    else d[n] = i.value.trim();
+  });
+  for (var k in d) A[k] = d[k];
+  next();
+  return false;
+}
+
+/* ---------- Compruebe sus respuestas ---------- */
+function row(k, v, pg) {
+  return '<div class="gobdo-summary-list__row"><div class="gobdo-summary-list__key">' + k + '</div><div class="gobdo-summary-list__value">' + (v ? esc(v) : '—') + '</div><div class="gobdo-summary-list__actions">' + (pg ? '<a href="#" onclick="change(\'' + pg + '\');return false;">Cambiar<span class="gobdo-visually-hidden"> ' + k + '</span></a>' : '') + '</div></div>';
+}
+function j(a, b) { return [a, b ? '«' + b + '»' : ''].filter(Boolean).join(' · '); }
+function renderCheck() {
+  var r = '';
+  r += row('Su cargo', A.cargo, 'page-acceso');
+  r += row('Cómo ofrece hoy sus servicios', lab('SIS', A.sis), 'page-sistemas');
+  r += row('Última vez que añadió una función', j(lab('ULT', A.ult), A.ultwhy), 'page-ultimo');
+  r += row('Cómo lo abordaría hoy, antes de ver nada', A.primera, 'page-primera');
+  r += row('Cifras que cambió en los supuestos', A.edits && A.edits.length ? A.edits.join('; ') : 'Ninguna', 'page-comparar');
+  r += row('Cuánto cree las cifras', j(A.cred ? A.cred + ' de 5' : '', A.credwhy), 'page-cred');
+  CAPS.forEach(function (c) { r += row(c[1], lab('RUTA', A['n2' + c[0]]), 'page-eleccion'); });
+  r += row('Qué necesitaría para defender su elección', A.def1, 'page-defender');
+  r += row('Seguridad en su elección', A.conf1 ? A.conf1 + ' de 5' : '', 'page-defender');
+  r += row('Lo que más y lo que menos pesó', lab('FACT', A.mas) + ' · ' + lab('FACT', A.menos), 'page-factores');
+  r += row('Qué comprobaría antes de comprometer recursos', A.verif, 'page-verificar');
+  r += row('Qué le seguiría frenando', j(lab('BAR', A.bar), A.barotro), 'page-barreras');
+  r += row('Siguiente paso', j(lab('SIG', A.sig), A.sigquien), 'page-siguiente');
+  $('check-list').innerHTML = r;
+}
+
+/* ---------- assumptions panel + facilitator readout (team-facing) ---------- */
+var AS = [
+  ['users', 'U1. The right audience is responsables de tecnología, transformación digital, planificación and whoever decides investment or contracting. One participant may speak for only part of the decision. Record the cargo and say which part they own.'],
+  ['users', 'U2. Four functions in one fictional service is realistic enough to react to. A fictional service may feel artificial; ask "would this look like your institución?".'],
+  ['users', 'U3. Social desirability and demand effect: staff will say yes to anything that shows savings. Choices, the "what would you check" answer and the "what would still hold you back" answer count for more than stated interest.'],
+  ['users', 'U4. "Persona-semana", "complejidad", "mantenimiento" and "dependencias" are understood by non-technical staff (Standard 4). "Complejidad de su sistema" is the weakest term; watch for questions.'],
+  ['users', 'U5. Coste, tiempo, autonomía, mantenimiento and control are the factors that matter. Others (existing contracts, vendor relations, political pressure) may weigh more; the factor page has "Otra cosa".'],
+  ['users', 'U6. P3 shows the same comparison as P2 and adds the calculation basis, editable. It tests whether seeing and changing the basis makes the figures more credible, or turns the session into an argument about numbers. Compare the credibility score and "what would make you believe it" with P1 and P2 only as examples.'],
+  ['users', 'U7. Motivated editing: a participant who wants reuse (or wants to reject it) may change figures until it wins or loses. Count edits and record their direction and the reason said aloud. An edit is a statement about credibility, not a decision.'],
+  ['users', 'U8. The Supuestos tab may eat the session. Invite one or two edits; do not require them. If time is short, skip the detailed table.'],
+  ['users', 'U9. Editing needs numeric validation (digits only, ranges). Watch for confusion about dots and commas. Dominican use of "." for thousands and "," for decimals is assumed, but the money format follows the house style (RD$3,000).'],
+  ['users', 'U10. The grid treats the four functions as independent. Real decisions are often bundled.'],
+  ['inst', 'I1. Those who decide are in the room. Deciders, integrators and operators may be different people.'],
+  ['inst', 'I2. Institutions with their own portal or system may gain little from reuse (open question raised by OGTIC). The sistemas page segments them; the sample may hold too few of either.'],
+  ['inst', 'I3. An institución can connect its own (possibly legacy, vendor-held) system to a shared capability. The complexity factor stands in for this and is a guess.'],
+  ['inst', 'I4. Existing contracts, procurement already under way and sunk cost may settle the decision before any comparison. The barriers page captures this.'],
+  ['ogtic', 'O1. Which of the four capabilities exist today, at what maturity and for whom, is unconfirmed. The descriptions are hypothetical. Nothing here should be read as an available offering.'],
+  ['ogtic', 'O2. Whether reuse is free, charged or subsidised, and what support or service levels come with it, is unknown. The fee fields start at 0 and say so. A participant who types a fee for reuse is telling us what they would expect.'],
+  ['ogtic', 'O3. Whether capabilities would be reached through gob.do, the Plataforma de Interoperabilidad or elsewhere. The wording "capacidad compartida de gob.do" may mislead.'],
+  ['ogtic', 'O4. Staff sign-in (GobID or institución SSO) is open. The prototype sign-in is simulated and checks nothing.'],
+  ['policy', 'P1. Validity and accepted types of digital signature for a resolución have not been checked. The prototype claims no legal requirement.'],
+  ['policy', 'P2. Whether procurement rules favour or restrict choosing a shared capability over buying is unknown. The prototype states no obligation either way.'],
+  ['policy', 'P3. Cyber hygiene: participants might type real salaries or budget figures into the editable fields. The page says not to. Nothing is stored or sent. Do not record or note real figures a participant reads out.'],
+  ['data', 'D1. RD$25,000 per persona-semana, 3 years, complexity factor 1,0 and fees of 0 are unsourced placeholders. They are not a baseline of any real cost.'],
+  ['data', 'D2. Every effort, time and maintenance figure is invented. They make reuse cheaper in three functions and NOT in firma digital (9 vs 8 persona-semanas against contratar). Deliberate probe: do people read the numbers or the headline?'],
+  ['data', 'D3. The calculation is simple: (initial effort x complexity + yearly maintenance x years) x rate + fee x years. Time is not computed. Showing the formula may make it look more rigorous than it is.'],
+  ['data', 'D4. A percentage difference in cost frames saving as the value and may raise its weight against support, control and compatibility.'],
+  ['data', 'D5. A real comparison would use real data from past integrations by OGTIC and institutions. None exists here.'],
+  ['gap', 'G1. Tabs, the comparison table and the editable assumptions form are not in the house style. Built from tokens. Candidates for the pattern library.'],
+  ['gap', 'G2. Edits live in memory only and change nothing outside this page. A refresh restarts the session.'],
+  ['gap', 'G3. Nothing is connected to any real capability. A page cannot show technical feasibility.'],
+  ['gap', 'G4. Not yet opened in a browser, on a phone, on a slow connection or with a screen reader. The editable table is the riskiest part on a phone.']
+];
+function buildAs() {
+  var G = { users: 'About the users', inst: 'About the institución', ogtic: 'About the platform', policy: 'About policy and cyber hygiene', data: 'About the data and figures', gap: 'Known gaps' };
+  var T = { users: 'VERIFY WITH USERS', inst: 'VERIFY WITH INSTITUCIÓN', ogtic: 'VERIFY WITH OGTIC', policy: 'VERIFY WITH POLICY', data: 'VERIFY WITH DATA', gap: 'KNOWN GAP' };
+  var h = '';
+  Object.keys(G).forEach(function (k) {
+    var l = AS.filter(function (a) { return a[0] === k; });
+    h += '<h3>' + G[k] + '</h3><ul>' + l.map(function (a) { return '<li><span class="verify-tag verify-tag--' + k + '">[' + T[k] + ']</span> ' + esc(a[1]) + '</li>'; }).join('') + '</ul>';
+  });
+  $('as-body').innerHTML = h;
+  $('as-btn').textContent = 'Show assumptions (' + AS.length + ')';
+}
+function readout() {
+  if (!A.n2not) return '<h3>Session readout</h3><p>Nothing to show yet. Complete the choice page first.</p>';
+  var re = 0, li = '';
+  CAPS.forEach(function (c) { var v = A['n2' + c[0]]; if (v === 'reusar') re++; li += '<li>' + c[1] + ': ' + v + '</li>'; });
+  return '<h3>Session readout (this session only; counts, not rates)</h3><ul>' + li + '</ul><p>Chose reuse for ' + re + ' of 4 functions. Firma digital (where reuse does not win in the numbers): ' + A.n2fir + '. Recalculated ' + (A.recalcs || 0) + ' time(s), reset ' + (A.resets || 0) + ' time(s). Figures changed at last recalculation: ' + (A.edits && A.edits.length ? esc(A.edits.join('; ')) : 'none') + '. Confidence ' + (A.conf1 || '—') + ' of 5. Credibility of figures ' + (A.cred || '—') + ' of 5. Code by hand: direction of each edit (towards or away from reuse) and the reason said aloud.</p>';
+}
+function toggleAssumptions() {
+  var p = $('assumptions'), open = p.classList.toggle('drimstack-assumptions--open');
+  p.setAttribute('aria-hidden', !open);
+  $('as-btn').setAttribute('aria-expanded', open);
+  if (open) $('as-readout').innerHTML = readout();
+  (open ? $('as-close') : $('as-btn')).focus();
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('assumptions').classList.contains('drimstack-assumptions--open')) toggleAssumptions(); });
+
+grid($('grid2'), 'n2');
+opts(); buildAs(); supForm(); cmpRender(); tabs();
+</script>
+
+</body>
+</html>
