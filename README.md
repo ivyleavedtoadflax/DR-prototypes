@@ -30,6 +30,19 @@ Construction-permit content for the **Ayuntamiento del Distrito Nacional**
 | [2 · Reúna documentos](https://ivyleavedtoadflax.github.io/DR-prototypes/certificacion-uso-de-suelo/prototype-2-reune-documentos/index.html) | Help the applicant gather documents first |
 | [3 · Solicitud en línea](https://ivyleavedtoadflax.github.io/DR-prototypes/certificacion-uso-de-suelo/prototype-3-solicitud-en-linea/index.html) | Take the whole trámite online |
 
+### Analítica como servicio
+Analytics from gob.do for **institutional staff**, tested on a simulated INTRANT
+service (renovación de licencia de conducir) with invented data.
+[`README.md`](build-analitica-como-servicio/README.md) covers the brief, and the folder also holds
+[assumptions](build-analitica-como-servicio/assumptions.md) and the
+[test plan](build-analitica-como-servicio/test-plan.md).
+
+| Prototype | Idea |
+|-----------|------|
+| [1 · Solo datos](https://ivyleavedtoadflax.github.io/DR-prototypes/build-analitica-como-servicio/prototype-1-solo-datos/index.html) | Dashboard only, no recommendations |
+| [2 · Datos y recomendaciones](https://ivyleavedtoadflax.github.io/DR-prototypes/build-analitica-como-servicio/prototype-2-datos-y-recomendaciones/index.html) | Recommendation cards beside the data, plus a next-steps tab |
+| [3 · Datos, luego recomendaciones](https://ivyleavedtoadflax.github.io/DR-prototypes/build-analitica-como-servicio/prototype-3-datos-luego-recomendaciones/index.html) | **Primary test.** Decide from the data, then see recommendations and re-rank |
+
 Every prototype carries an inline "alfa" banner and an assumptions panel — they
 are prototypes for testing, not real services.
 
